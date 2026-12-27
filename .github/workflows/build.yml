@@ -38,6 +38,10 @@ jobs:
           CONFIG_TARGET_mediatek=y
           CONFIG_TARGET_mediatek_filogic=y
           CONFIG_TARGET_mediatek_filogic_DEVICE_supergateway_s20p=y
+          # luci.mk only generates luci-i18n-* translation packages when a
+          # language is selected; without this every luci-i18n-* symbol is
+          # absent from .config and the package checks below fail.
+          CONFIG_LUCI_LANG="zh-cn"
           CONFIG_PACKAGE_luci=y
           CONFIG_PACKAGE_luci-compat=y
           CONFIG_PACKAGE_luci-app-openlist=y
@@ -57,6 +61,7 @@ jobs:
           make defconfig
           grep "=y" .config | grep DEVICE
           grep -q "DEVICE_supergateway_s20p=y" .config || { echo "设备名不对,请检查上方输出"; exit 1; }
+          grep -q 'CONFIG_LUCI_LANG="zh-cn"' .config || { echo "LUCI_LANG 未生效,翻译包不会生成"; exit 1; }
           for p in luci luci-compat luci-app-openlist luci-i18n-openlist-zh-cn \
                    cloudflared microsocks \
                    podman luci-app-podman luci-i18n-podman-zh-cn \
