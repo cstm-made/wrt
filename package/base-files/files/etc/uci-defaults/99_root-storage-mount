@@ -3,12 +3,19 @@
 # (mmcblk0p6, PARTLABEL=storage) must be mounted at /root, and podman
 # storage must live on it (/root/podman/storage) instead of the small
 # root overlay. Mirrors the production router configuration.
+#
+# The mount is referenced by device name, NOT by filesystem UUID: the
+# partition table of the S20P image is fixed, while the UUID changes
+# whenever the partition is reformatted (which would silently break a
+# UUID-based mount). podman-autostart additionally refuses to start
+# containers when /root is not the big partition, so a mount failure
+# is loud instead of filling the small overlay.
 
 # 1) fstab mount entry for /root
 if ! uci -q show fstab 2>/dev/null | grep -q "target='/root'"; then
 	sid=$(uci add fstab mount)
 	uci set fstab.$sid.target='/root'
-	uci set fstab.$sid.uuid='5d269a71-7638-4231-9002-3cfa9a02345e'
+	uci set fstab.$sid.device='/dev/mmcblk0p6'
 	uci set fstab.$sid.enabled='1'
 	uci commit fstab
 fi

@@ -34,6 +34,13 @@ start_service() {
 
 boot() {
 	start
+	# Refuse to start containers when the big storage partition is not
+	# mounted at /root: otherwise podman would silently fill the small
+	# root overlay instead of /root/podman/storage.
+	if ! grep -q ' /root ' /proc/mounts; then
+		log "ERROR: /root is not a mountpoint (storage partition not mounted); skipping container autostart"
+		return 1
+	fi
 	# 2) Start containers flagged with --restart=always.
 	#    Delay so netavark / networks are fully up first.
 	(

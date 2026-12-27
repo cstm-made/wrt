@@ -36,3 +36,7 @@ git-src
 .ccache
 .sccache
 .vscode*
+
+# local only
+/.openidea/
+/security-check/

@@ -81,15 +81,29 @@ else if (action === 'volume_import') {
 		if (p) { p.read('all'); p.close(); }
 	}
 
-	// Import via streaming pipeline; uncompressed data is fed directly
-	// from the temp file, gzipped data through gunzip.
-	let cmd = (compressed === '1' || compressed === 1)
-		? `gunzip -c '${tmppath}' | /usr/bin/podman volume import '${escaped}' - 2>&1`
-		: `/usr/bin/podman volume import '${escaped}' '${tmppath}' 2>&1`;
-	p = popen(cmd, 'r');
+	// Import without a shell pipeline: busybox sh has no pipefail, so a
+	// pipeline exit code would hide a gunzip failure. Decompress to a
+	// second temp file first (disk is cheap on the storage partition),
+	// verify gunzip's own exit code, then let podman import the file.
+	let importpath = tmppath;
+	if (compressed === '1' || compressed === 1) {
+		importpath = `${tmppath}.out`;
+		let g = popen(`gunzip -c '${tmppath}' > '${importpath}' 2>&1`, 'r');
+		if (g) g.read('all');
+		let grc = g ? g.close() : 1;
+		if (grc) {
+			unlink(tmppath);
+			unlink(importpath);
+			die('Failed to decompress import data (invalid gzip?)');
+		}
+	}
+
+	p = popen(`/usr/bin/podman volume import '${escaped}' '${importpath}' 2>&1`, 'r');
 	let output = p ? trim(p.read('all') || '') : '';
 	let exit_code = p ? p.close() : 1;
 	unlink(tmppath);
+	if (importpath !== tmppath)
+		unlink(importpath);
 
 	if (exit_code) {
 		// Cleanup on failure
