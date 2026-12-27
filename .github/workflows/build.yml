@@ -47,6 +47,9 @@ jobs:
           CONFIG_PACKAGE_luci-i18n-openlist-zh-cn=y
           CONFIG_PACKAGE_cloudflared=y
           CONFIG_PACKAGE_microsocks=y
+          CONFIG_PACKAGE_podman=y
+          CONFIG_PACKAGE_luci-app-podman=y
+          CONFIG_PACKAGE_luci-i18n-podman-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-opkg-zh-cn=y
@@ -54,6 +57,9 @@ jobs:
           make defconfig
           grep "=y" .config | grep DEVICE
           grep -q "DEVICE_supergateway_s20p=y" .config || { echo "设备名不对,请检查上方输出"; exit 1; }
+          for p in podman luci-app-podman luci-i18n-podman-zh-cn; do
+            grep -q "CONFIG_PACKAGE_$p=y" .config || { echo "包 $p 未启用,检查依赖是否缺失"; exit 1; }
+          done
 
       - name: 编译固件
         working-directory: /mnt/iwrt
