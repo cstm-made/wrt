@@ -1,0 +1,67 @@
+name: Build WRT Firmware
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 清理磁盘腾空间
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /usr/local/.ghcup /opt/hostedtoolcache /usr/local/lib/node_modules
+          df -h /
+
+      - name: 安装编译依赖
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install build-essential clang flex bison g++ gawk \
+            gcc-multilib g++-multilib gettext git libncurses5-dev libssl-dev \
+            python3-setuptools rsync swig unzip zlib1g-dev file wget ca-certificates \
+            subversion python3 python3-pip python3-pyelftools ccache
+
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 复制工作区到大盘
+        run: |
+          cp -a "$GITHUB_WORKSPACE" /mnt/iwrt
+          cd /mnt/iwrt
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: 生成配置
+        working-directory: /mnt/iwrt
+        run: |
+          # 验证 S20P 设备定义存在
+          grep -ri "supergateway" target/linux/mediatek/ -l || { echo "未找到S20P设备定义"; exit 1; }
+          cat > .config <<'EOF'
+          CONFIG_TARGET_mediatek=y
+          CONFIG_TARGET_mediatek_filogic=y
+          CONFIG_TARGET_mediatek_filogic_DEVICE_supergateway_s20p=y
+          CONFIG_PACKAGE_luci=y
+          CONFIG_PACKAGE_luci-compat=y
+          CONFIG_PACKAGE_luci-app-openlist=y
+          CONFIG_PACKAGE_luci-i18n-openlist-zh-cn=y
+          CONFIG_PACKAGE_cloudflared=y
+          CONFIG_PACKAGE_microsocks=y
+          CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
+          CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y
+          CONFIG_PACKAGE_luci-i18n-opkg-zh-cn=y
+          EOF
+          make defconfig
+          grep "=y" .config | grep DEVICE
+          grep -q "DEVICE_supergateway_s20p=y" .config || { echo "设备名不对,请检查上方输出"; exit 1; }
+
+      - name: 编译固件
+        working-directory: /mnt/iwrt
+        run: |
+          make -j$(nproc) || make -j1 V=s
+
+      - name: 上传固件
+        uses: actions/upload-artifact@v4
+        with:
+          name: wrt-s20p-firmware
+          path: /mnt/iwrt/bin/targets/mediatek/filogic/

@@ -87,13 +87,8 @@ function generate() {
 	}
 
 	function default_ssid(band, first_channel) {
-		let hostname = preset?.ssid || cfg.get_first('system', 'system', 'hostname') || 'OWRT';
-		let suffix = { '2G': '2.4G', '5G': first_channel >= 100 ? '5.8G' : '5.2G', '6G': '6G' }[band];
-		if (!preset) {
-			let vendor = split(board.model?.id || 'unknown', ',')[0];
-			vendor = uc(substr(vendor, 0, 1)) + substr(vendor, 1);
-			suffix = substr(vendor, 0, 32 - length(suffix) - 3) + '-' + suffix;
-		}
+		let hostname = preset?.ssid || cfg.get_first('system', 'system', 'hostname') || 'WRT';
+		let suffix = { '2G': '2.4G', '5G': '5G', '6G': '6G' }[band];
 		let size = min(length(hostname), 31 - length(suffix));
 		// Ucode offsets count bytes, so trim the prefix at a UTF-8 boundary.
 		while (size > 0 && (ord(hostname, size) & 0xc0) == 0x80) size--;
@@ -221,6 +216,9 @@ function generate() {
 					else channels = join(' ', plan.channels);
 				}
 			}
+			if (lower_band == '5g')
+				channel = '40';
+
 			let sae = ap_defaults && band_name == '6G';
 			set_section(name, 'wifi-device', {
 				type: 'mac80211', ...id, band: lower_band, channel: '' + channel,
@@ -230,10 +228,10 @@ function generate() {
 			});
 			set_section(iface, 'wifi-iface', {
 				device: name, network: 'lan', mode: 'ap',
-				ssid: defaults?.ssid || (ap_defaults ? default_ssid(band_name, rband.default_channel ?? band.default_channel) : 'OWRT'),
-				encryption: defaults?.encryption || (sae ? 'sae+ccmp' : 'psk2+ccmp'),
-				ieee80211w: sae ? '2' : null,
-				key: defaults?.key || (ap_defaults && preset ? preset.key : '12345678'), disabled: needs_country ? '1' : '0'
+			ssid: defaults?.ssid || (ap_defaults ? default_ssid(band_name, rband.default_channel ?? band.default_channel) : 'WRT'),
+			encryption: defaults?.encryption || (sae ? 'sae+ccmp' : 'psk2+ccmp'),
+			ieee80211w: sae ? '2' : null,
+			key: defaults?.key || (ap_defaults && preset ? preset.key : '1234567890'), disabled: needs_country ? '1' : '0'
 			});
 			// Insert only the new pair. Existing sections keep their relative order.
 			if (slots) {
