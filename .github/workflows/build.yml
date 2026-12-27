@@ -76,8 +76,28 @@ jobs:
         run: |
           make -j$(nproc) || make -j1 V=s
 
+      - name: 提取 Podman 管理界面安装包
+        run: |
+          # Collect the luci-app-podman apks (plus rpcd-mod-ucode, which the
+          # interface needs and stock firmware lacks) so they can be apk-installed
+          # on an existing system without reflashing.
+          mkdir -p podman-luci-packages
+          find bin/packages -type f \( \
+            -name 'luci-app-podman*.apk' -o \
+            -name 'luci-i18n-podman*.apk' -o \
+            -name 'rpcd-mod-ucode*.apk' \) \
+            -exec cp {} podman-luci-packages/ \;
+          ls -la podman-luci-packages/
+          [ "$(ls podman-luci-packages/*.apk 2>/dev/null | wc -l)" -ge 3 ] || { echo "提取的 apk 数量不足"; exit 1; }
+
       - name: 上传固件
         uses: actions/upload-artifact@v4
         with:
           name: wrt-s20p-firmware
           path: bin/targets/mediatek/filogic/
+
+      - name: 上传 Podman 管理界面包
+        uses: actions/upload-artifact@v4
+        with:
+          name: podman-luci-packages
+          path: podman-luci-packages/
