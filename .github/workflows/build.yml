@@ -58,7 +58,7 @@ jobs:
           CONFIG_PACKAGE_e2fsprogs=y
           CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y
-          CONFIG_PACKAGE_luci-i18n-opkg-zh-cn=y
+          CONFIG_PACKAGE_luci-i18n-package-manager-zh-cn=y
           EOF
           make defconfig
           grep "=y" .config | grep DEVICE
@@ -68,7 +68,7 @@ jobs:
                    cloudflared microsocks \
                    podman luci-app-podman luci-i18n-podman-zh-cn \
                    block-mount kmod-fs-ext4 e2fsprogs \
-                   luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-opkg-zh-cn; do
+                   luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-package-manager-zh-cn; do
             grep -q "CONFIG_PACKAGE_$p=y" .config || { echo "包 $p 未启用,检查依赖是否缺失"; exit 1; }
           done
 
