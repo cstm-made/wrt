@@ -1,0 +1,26 @@
+#!/bin/sh
+# S20P partitioned layout: the large "storage" ext4 partition
+# (mmcblk0p6, PARTLABEL=storage) must be mounted at /root, and podman
+# storage must live on it (/root/podman/storage) instead of the small
+# root overlay. Mirrors the production router configuration.
+
+# 1) fstab mount entry for /root
+if ! uci -q show fstab 2>/dev/null | grep -q "target='/root'"; then
+	sid=$(uci add fstab mount)
+	uci set fstab.$sid.target='/root'
+	uci set fstab.$sid.uuid='5d269a71-7638-4231-9002-3cfa9a02345e'
+	uci set fstab.$sid.enabled='1'
+	uci commit fstab
+fi
+
+# 2) point podman graphroot at the big partition
+SC=/etc/containers/storage.conf
+if [ -f "$SC" ] && ! grep -q '^graphroot = "/root/podman/storage"' "$SC"; then
+	if grep -q '^graphroot' "$SC"; then
+		sed -i 's|^graphroot[[:space:]]*=.*|graphroot = "/root/podman/storage"|' "$SC"
+	else
+		echo 'graphroot = "/root/podman/storage"' >> "$SC"
+	fi
+fi
+
+exit 0
