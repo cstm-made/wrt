@@ -1,0 +1,30 @@
+#!/bin/sh
+# Podman firewall integration for fw4:
+#   - zone "podman" covering the default rootful bridge (podman0)
+#   - LAN may reach containers          (forwarding lan -> podman)
+#   - containers may reach WAN          (forwarding podman -> wan, NAT via wan zone masq)
+# Containers created by luci-app-podman with OpenWrt network integration
+# register their own devices/zones; this only guarantees the defaults.
+
+[ -f /etc/config/firewall ] || exit 0
+
+if ! uci -q get firewall.podman >/dev/null; then
+	uci set firewall.podman=zone
+	uci set firewall.podman.name='podman'
+	uci set firewall.podman.input='ACCEPT'
+	uci set firewall.podman.output='ACCEPT'
+	uci set firewall.podman.forward='ACCEPT'
+	uci add_list firewall.podman.device='podman0'
+
+	uci set firewall.lan_podman_fwd=forwarding
+	uci set firewall.lan_podman_fwd.src='lan'
+	uci set firewall.lan_podman_fwd.dest='podman'
+
+	uci set firewall.podman_wan_fwd=forwarding
+	uci set firewall.podman_wan_fwd.src='podman'
+	uci set firewall.podman_wan_fwd.dest='wan'
+
+	uci commit firewall
+fi
+
+exit 0
