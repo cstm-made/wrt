@@ -407,8 +407,13 @@ const methods = {
 				try { parsed = json(line); } catch(e) {}
 				if (!parsed) continue;
 
-				if (parsed.stream)
-					output += parsed.stream;
+			if (parsed.stream) {
+				output += parsed.stream;
+				// cap accumulated progress output to bound memory
+				// on large image pulls (keep the newest 64 KiB)
+				if (length(output) > 65536)
+					output = substr(output, length(output) - 65536);
+			}
 				if (parsed.images)
 					images = parsed.images;
 				if (parsed.id)
@@ -527,7 +532,11 @@ const methods = {
 			if (err) return { error: err };
 
 			let filepath = '/tmp/podman-import';
-			if (!stat(filepath))
+			let st = stat(filepath);
+			// Only accept a regular file: reject symlinks to mitigate
+			// TOCTOU file swapping between check and use.
+			// (mode & 0170000) == 0100000 -> S_IFREG
+			if (!st || (st.mode & 61440) != 32768)
 				return { error: 'Upload file not found' };
 
 			let existing = podman_request('GET', `${API_BASE}/volumes/${encode_id(name)}/json`);

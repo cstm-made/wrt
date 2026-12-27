@@ -459,8 +459,13 @@ return {
 		uloop.timer(0, poll_fn);
 
 		// Self-rearming keepalive - prevents network_timeout during slow layer downloads
+		// Stop when the client is gone (http.write fails) instead of
+		// spinning until the session expires.
 		let ka;
-		ka = () => { http_write_padded('\n'); uloop.timer(ka_ms, ka); };
+		ka = () => {
+			if (!http_write_padded('\n')) { uloop.end(); return; }
+			uloop.timer(ka_ms, ka);
+		};
 		uloop.timer(ka_ms, ka);
 
 		// Session expiry timer - same pattern as other streams

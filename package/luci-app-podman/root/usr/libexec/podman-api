@@ -44,8 +44,11 @@ else if (action === 'volume_import') {
 
 	let err = require_param('volumeName', volumeName) || validate_name(volumeName)
 	       || require_param('volumeData', volumeData)
-	       || require_param('compressed', compressed) || validate_int(compressed);
+	       || require_param('compressed', compressed);
 	if (err) die(err);
+	// compressed must be strictly 0 or 1
+	if (compressed !== '0' && compressed !== '1' && compressed !== 0 && compressed !== 1)
+		die('Invalid compressed flag');
 
 	// Validate base64 content
 	if (!match(volumeData, /^[A-Za-z0-9+\/]*={0,2}$/) || (length(volumeData) % 4) !== 0)
@@ -55,24 +58,17 @@ else if (action === 'volume_import') {
 	if (decoded == null)
 		die('Failed to decode import data');
 
-	// Decompress if needed
-	if (compressed === '1') {
-		let tp = popen('mktemp /tmp/podman_import_XXXXXX', 'r');
-		let tmppath = tp ? trim(tp.read('all') || '') : '';
-		if (tp) tp.close();
-		if (!tmppath)
-			die('Failed to create temp file');
+	// Spill the payload to a temp file so decompression and import run
+	// as a shell pipeline instead of buffering everything in memory
+	// (matters on low-RAM routers).
+	let tp = popen('mktemp /tmp/podman_import_XXXXXX', 'r');
+	let tmppath = tp ? trim(tp.read('all') || '') : '';
+	if (tp) tp.close();
+	if (!tmppath)
+		die('Failed to create temp file');
 
-		writefile(tmppath, decoded);
-
-		let p = popen(`gunzip -c '${tmppath}'`, 'r');
-		decoded = p ? p.read('all') : null;
-		if (p) p.close();
-		unlink(tmppath);
-
-		if (!decoded)
-			die('Failed to decompress import data');
-	}
+	writefile(tmppath, decoded);
+	decoded = null;
 
 	// Ensure volume exists
 	let escaped = replace(volumeName, /'/g, "'\\''");
@@ -85,17 +81,20 @@ else if (action === 'volume_import') {
 		if (p) { p.read('all'); p.close(); }
 	}
 
-	// Import via stdin pipe
-	p = popen(`/usr/bin/podman volume import '${escaped}' -`, 'w');
-	if (!p)
-		die('Failed to start volume import');
-	p.write(decoded);
-	let exit_code = p.close();
+	// Import via streaming pipeline; uncompressed data is fed directly
+	// from the temp file, gzipped data through gunzip.
+	let cmd = (compressed === '1' || compressed === 1)
+		? `gunzip -c '${tmppath}' | /usr/bin/podman volume import '${escaped}' - 2>&1`
+		: `/usr/bin/podman volume import '${escaped}' '${tmppath}' 2>&1`;
+	p = popen(cmd, 'r');
+	let output = p ? trim(p.read('all') || '') : '';
+	let exit_code = p ? p.close() : 1;
+	unlink(tmppath);
 
 	if (exit_code) {
 		// Cleanup on failure
 		popen(`/usr/bin/podman volume rm '${escaped}' 2>/dev/null`, 'r')?.close();
-		die('Import failed');
+		die(output || 'Import failed');
 	}
 }
 else {

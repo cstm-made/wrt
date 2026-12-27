@@ -1,6 +1,6 @@
 {
 	"luci-app-podman": {
-		"description": "Grant access to Podman RPC methods",
+		"description": "Grant access to Podman RPC methods. UCI write access to firewall/network/dhcp is required by the OpenWrt network integration feature (creates bridge devices, interfaces, dnsmasq exclusions and the shared podman firewall zone); it is intentionally NOT granted for any other config.",
 		"read": {
 			"cgi-io": [
 				"exec"
