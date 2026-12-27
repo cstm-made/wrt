@@ -1,0 +1,23 @@
+#!/bin/sh
+# GitHub / Cloudflare access acceleration:
+# pin the optimized IPs via host-record (exact match, does not affect
+# subdomains like api.github.com) and keep dash.cloudflare.com on the
+# fixed IPv4 by blocking its AAAA lookup (dnsmasq 2.86+ "address="
+# only covers A queries, hence local=).
+# Re-run IP optimization and edit /etc/dnsmasq.conf if links degrade.
+
+CONF=/etc/dnsmasq.conf
+touch "$CONF"
+
+if ! grep -q 'host-record=github.com' "$CONF"; then
+	cat >> "$CONF" <<'EOF'
+
+# --- GitHub / Cloudflare acceleration (optimized fixed IPs) ---
+host-record=github.com,20.27.177.113
+host-record=dash.cloudflare.com,104.17.136.201
+# serve dash.cloudflare.com locally -> AAAA never goes upstream
+local=/dash.cloudflare.com/
+EOF
+fi
+
+exit 0
