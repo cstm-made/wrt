@@ -216,7 +216,9 @@ function generate() {
 					else channels = join(' ', plan.channels);
 				}
 			}
-			if (lower_band == '5g')
+			// WRT customization: pin 5 GHz to non-DFS channel 40 on the
+			// SuperGateway S20P only; other boards keep the channel plan.
+			if (lower_band == '5g' && !defaults?.channel && match(lc(board.model?.id || ''), /s20p/))
 				channel = '40';
 
 			let sae = ap_defaults && band_name == '6G';
@@ -228,10 +230,11 @@ function generate() {
 			});
 			set_section(iface, 'wifi-iface', {
 				device: name, network: 'lan', mode: 'ap',
-			ssid: defaults?.ssid || (ap_defaults ? default_ssid(band_name, rband.default_channel ?? band.default_channel) : 'WRT'),
-			encryption: defaults?.encryption || (sae ? 'sae+ccmp' : 'psk2+ccmp'),
-			ieee80211w: sae ? '2' : null,
-			key: defaults?.key || (ap_defaults && preset ? preset.key : '1234567890'), disabled: needs_country ? '1' : '0'
+				ssid: defaults?.ssid || (ap_defaults ? default_ssid(band_name, rband.default_channel ?? band.default_channel) : 'WRT'),
+				encryption: defaults?.encryption || (sae ? 'sae+ccmp' : 'psk2+ccmp'),
+				ieee80211w: sae ? '2' : null,
+				key: defaults?.key || (ap_defaults && preset ? preset.key : '1234567890'),
+				disabled: needs_country ? '1' : '0'
 			});
 			// Insert only the new pair. Existing sections keep their relative order.
 			if (slots) {

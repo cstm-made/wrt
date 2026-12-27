@@ -3,6 +3,8 @@
 #   - zone "podman" covering the default rootful bridge (podman0)
 #   - LAN may reach containers          (forwarding lan -> podman)
 #   - containers may reach WAN          (forwarding podman -> wan, NAT via wan zone masq)
+#   - router-local input from containers is rejected, except DNS which
+#     is required by aardvark-dns for normal container name resolution
 # Containers created by luci-app-podman with OpenWrt network integration
 # register their own devices/zones; this only guarantees the defaults.
 
@@ -11,10 +13,18 @@
 if ! uci -q get firewall.podman >/dev/null; then
 	uci set firewall.podman=zone
 	uci set firewall.podman.name='podman'
-	uci set firewall.podman.input='ACCEPT'
+	uci set firewall.podman.input='REJECT'
 	uci set firewall.podman.output='ACCEPT'
 	uci set firewall.podman.forward='ACCEPT'
 	uci add_list firewall.podman.device='podman0'
+
+	# allow containers to query DNS on the router (aardvark-dns / dnsmasq)
+	uci set firewall.podman_dns=rule
+	uci set firewall.podman_dns.name='Allow-Podman-DNS'
+	uci set firewall.podman_dns.src='podman'
+	uci set firewall.podman_dns.proto='udp tcp'
+	uci set firewall.podman_dns.dest_port='53'
+	uci set firewall.podman_dns.target='ACCEPT'
 
 	uci set firewall.lan_podman_fwd=forwarding
 	uci set firewall.lan_podman_fwd.src='lan'

@@ -1,39 +1,57 @@
 #!/bin/sh /etc/rc.common
 # Podman autostart: brings up the Podman API service (for LuCI) and
-# starts all containers created with --restart=always / unless-stopped,
-# since OpenWrt has no systemd to honor restart policies.
+# starts containers created with --restart=always. OpenWrt has no
+# systemd, so restart policies must be honored here.
+# NOTE: "unless-stopped" is intentionally not handled - there is no
+# reliable way to detect a manual stop across reboots, so such
+# containers would be force-started against the user's intent.
 USE_PROCD=1
 START=99
 STOP=10
 
 PODMAN_SOCK=/run/podman/podman.sock
+LOG_TAG=podman-autostart
+
+log() {
+	logger -t "$LOG_TAG" -s "$@"
+}
 
 start_service() {
-	# 1) Podman REST API service for luci-app-podman (idempotent:
-	#    skip if a podman-provided init already owns the socket)
-	if [ ! -S "$PODMAN_SOCK" ]; then
-		mkdir -p /run/podman
-		procd_open_instance podman-api
-		procd_set_param command /usr/bin/podman system service --time=0 "unix://$PODMAN_SOCK"
-		procd_set_param respawn
-		procd_set_param stderr 1
-		procd_close_instance
+	# 1) Podman REST API service for luci-app-podman.
+	#    Skip if a podman-provided init script exists (it owns the
+	#    socket) or an instance is already running.
+	if [ -x /etc/init.d/podman ] || pgrep -f 'podman system service' >/dev/null 2>&1; then
+		log "podman API service already provided elsewhere, skipping"
+		return 0
 	fi
+	mkdir -p /run/podman
+	procd_open_instance podman-api
+	procd_set_param command /usr/bin/podman system service --time=0 "unix://$PODMAN_SOCK"
+	procd_set_param respawn
+	procd_set_param stderr 1
+	procd_close_instance
 }
 
 boot() {
 	start
-	# 2) Start containers flagged with --restart=always / unless-stopped.
+	# 2) Start containers flagged with --restart=always.
 	#    Delay so netavark / networks are fully up first.
 	(
 		sleep 5
+		started=0
 		for id in $(podman ps -aq --filter status=exited --filter status=created 2>/dev/null); do
+			name=$(podman inspect -f '{{.Name}}' "$id" 2>/dev/null)
 			policy=$(podman inspect -f '{{.HostConfig.RestartPolicy.Name}}' "$id" 2>/dev/null)
-			case "$policy" in
-				always|unless-stopped)
-					podman start "$id" >/dev/null 2>&1
-					;;
-			esac
+			if [ "$policy" != "always" ]; then
+				continue
+			fi
+			if podman start "$id" >/dev/null 2>&1; then
+				log "started container: ${name:-$id}"
+				started=$((started + 1))
+			else
+				log "FAILED to start container: ${name:-$id} (policy=$policy)"
+			fi
 		done
+		log "autostart finished, $started container(s) started"
 	) &
 }

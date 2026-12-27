@@ -4,6 +4,10 @@
 # subdomains like api.github.com) and keep dash.cloudflare.com on the
 # fixed IPv4 by blocking its AAAA lookup (dnsmasq 2.86+ "address="
 # only covers A queries, hence local=).
+# NOTE: github.com AAAA queries still go upstream on purpose -
+# "local=/github.com/" would also resolve all *.github.com A queries
+# locally and break them. github.com publishes no AAAA record, so the
+# upstream answer is empty either way.
 # Re-run IP optimization and edit /etc/dnsmasq.conf if links degrade.
 
 CONF=/etc/dnsmasq.conf

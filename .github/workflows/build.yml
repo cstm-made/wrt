@@ -25,15 +25,12 @@ jobs:
       - name: 检出源码
         uses: actions/checkout@v4
 
-      - name: 复制工作区到大盘
+      - name: 准备 feeds
         run: |
-          cp -a "$GITHUB_WORKSPACE" /mnt/iwrt
-          cd /mnt/iwrt
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
       - name: 生成配置
-        working-directory: /mnt/iwrt
         run: |
           # 验证 S20P 设备定义存在
           grep -ri "supergateway" target/linux/mediatek/ -l || { echo "未找到S20P设备定义"; exit 1; }
@@ -57,12 +54,14 @@ jobs:
           make defconfig
           grep "=y" .config | grep DEVICE
           grep -q "DEVICE_supergateway_s20p=y" .config || { echo "设备名不对,请检查上方输出"; exit 1; }
-          for p in podman luci-app-podman luci-i18n-podman-zh-cn; do
+          for p in luci luci-compat luci-app-openlist luci-i18n-openlist-zh-cn \
+                   cloudflared microsocks \
+                   podman luci-app-podman luci-i18n-podman-zh-cn \
+                   luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-opkg-zh-cn; do
             grep -q "CONFIG_PACKAGE_$p=y" .config || { echo "包 $p 未启用,检查依赖是否缺失"; exit 1; }
           done
 
       - name: 编译固件
-        working-directory: /mnt/iwrt
         run: |
           make -j$(nproc) || make -j1 V=s
 
@@ -70,4 +69,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: wrt-s20p-firmware
-          path: /mnt/iwrt/bin/targets/mediatek/filogic/
+          path: bin/targets/mediatek/filogic/
