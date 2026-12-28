@@ -30,7 +30,10 @@ return podmanView.list.extend({
 	async updateSection() {
 		this.section.selectKey = 'Id';
 		this.section.createForm = PodmanFormContainer;
-		this.section.handleRefreshCb = () => this.checkInitScripts();
+		this.section.handleRefreshCb = () => {
+			this.checkInitScripts();
+			this.checkMounts();
+		};
 		this.section.toolbarExtraButtons = [
 			new podmanUI.ButtonNew(constant.ICON.START, {
 				click: ui.createHandlerFn(this, 'handleStart'),
@@ -60,20 +63,24 @@ return podmanView.list.extend({
 
 		o = this.section.option(podmanForm.field.DummyValue, 'Image', _('Image'));
 		o.cfgdatavalue = (container) => container.getImageName();
-		o.width = '25%';
+		o.width = '21%';
 
-		o = this.section.option(podmanForm.field.DummyValue, 'ImageTag', _('Tag'));
+		o = this.section.option(podmanForm.field.DummyValue, 'Tag', _('Tag'));
 		o.cfgdatavalue = (container) => container.getImageTag();
 		o.cfgformatter = (imageTag) => utils.truncate(imageTag, 10);
 		o.cfgtt = (imageTag) => imageTag.length > 10 ? imageTag : '';
-		o.width = '11%';
+		o.width = '9%';
+
+		o = this.section.option(podmanForm.field.DummyValue, 'Mounts', _('Mounts'));
+		o.cfgvalue = () => E('span', { class: 'mounts-cell' }, '...');
+		o.width = '18%';
 
 		o = this.section.option(podmanForm.field.DummyValue, 'State', _('Status'));
 		o.cfgdatavalue = (container) => container.getStateBadge();
 		o.width = '8%';
 
 		o = this.section.option(podmanForm.field.TimestampDummyValue, 'StartedAt', _('Started At'));
-		o.width = '17%';
+		o.width = '14%';
 
 		o = this.section.option(podmanForm.field.DummyValue, 'InitScript', _('Boot'));
 		o.cfgvalue = () => E('span', { class: 'autostart-status autostart-' }, '...');
@@ -82,7 +89,48 @@ return podmanView.list.extend({
 
 	transformMap(map) {
 		this.checkInitScripts(map);
+		this.checkMounts(map);
 		return map;
+	},
+
+	/**
+	 * Fetch each container's mounts via inspect (the list API does not
+	 * return them) and fill the Mounts column placeholders. The host
+	 * (router) path is the primary text; the full mapping is the tooltip.
+	 */
+	async checkMounts(renderedTable) {
+		const data = this.map.data.data;
+
+		for (const [key, container] of Object.entries(data)) {
+			container.inspect().then((inspectData) => {
+				const cellEl = (renderedTable || document)
+					.querySelector(`tr[data-sid="${key}"] td[data-name="Mounts"] .mounts-cell`);
+
+				if (cellEl) dom.content(cellEl, this.renderMountsCell(inspectData.Mounts || []));
+			}).catch(() => {});
+		}
+	},
+
+	renderMountsCell(mounts) {
+		if (!mounts || mounts.length === 0) {
+			return '-';
+		}
+
+		return mounts.map((mount, i) => {
+			const dest = mount.Destination || '-';
+			const source = mount.Source || mount.Name || '-';
+			const mode = mount.RW ? 'rw' : 'ro';
+			const tooltip = `${source} → ${dest} (${mode}${mount.Type ? ', ' + mount.Type : ''})`;
+
+			return E('span', {}, [
+				i > 0 ? E('br') : '',
+				new podmanUI.Tooltip(
+					utils.truncate(source, 28),
+					tooltip,
+					{ class: 'tooltip' }
+				).render(),
+			]);
+		});
 	},
 
 	async checkInitScripts(renderedTable) {
