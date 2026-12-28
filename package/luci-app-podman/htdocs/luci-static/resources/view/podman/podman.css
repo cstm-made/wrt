@@ -384,6 +384,13 @@ div.cbi-tooltip-container div.cbi-tooltip {
     width: 140px;
 }
 
+/* List footer "Total N" renders in the first footer cell, which
+   inherits the 30px checkbox-column width - without nowrap the label
+   stacks one character per line */
+.cbi-section-table tfoot td {
+    white-space: nowrap;
+}
+
 /* Logs toolbar: keep labels on one line and stop flex from crushing
    the narrow number/date inputs into unreadable slivers */
 .logs-toolbar label {
