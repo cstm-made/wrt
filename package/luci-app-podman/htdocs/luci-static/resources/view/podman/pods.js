@@ -24,10 +24,22 @@ return podmanView.list.extend({
 		this.section.selectKey = 'Id';
 		this.section.createForm = PodmanFormPod;
 		this.section.toolbarExtraButtons = [
-			new podmanUI.Button('&#9658;', ui.createHandlerFn(this, 'handleStart')).render(),
-			new podmanUI.Button('&#9724;', ui.createHandlerFn(this, 'handleStop')).render(),
-			new podmanUI.Button('&#8635;', ui.createHandlerFn(this, 'handleRestart')).render(),
-			new podmanUI.Button('&#10074;&#10074;', ui.createHandlerFn(this, 'handlePause')).render(),
+			new podmanUI.ButtonNew('&#9658;', {
+				click: ui.createHandlerFn(this, 'handleStart'),
+				tooltip: _('Start container'),
+			}).render(),
+			new podmanUI.ButtonNew('&#9724;', {
+				click: ui.createHandlerFn(this, 'handleStop'),
+				tooltip: _('Stop container'),
+			}).render(),
+			new podmanUI.ButtonNew('&#8635;', {
+				click: ui.createHandlerFn(this, 'handleRestart'),
+				tooltip: _('Restart container'),
+			}).render(),
+			new podmanUI.ButtonNew('&#10074;&#10074;', {
+				click: ui.createHandlerFn(this, 'handlePause'),
+				tooltip: _('Pause container'),
+			}).render(),
 		];
 
 		let o;

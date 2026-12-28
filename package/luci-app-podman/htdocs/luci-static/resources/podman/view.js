@@ -278,17 +278,21 @@ const ViewContainer = ViewTabs.extend({
 				new podmanUI.ButtonNew(constant.ICON.START, {
 					click: ui.createHandlerFn(this, 'handleStart'),
 					type: isRunning ? 'active' : '',
+					tooltip: _('Start container'),
 				}).render(),
 				new podmanUI.ButtonNew(constant.ICON.STOP, {
 					click: ui.createHandlerFn(this, 'handleStop'),
 					type: isStopped ? 'active' : '',
+					tooltip: _('Stop container'),
 				}).render(),
 				new podmanUI.ButtonNew(constant.ICON.RESTART, {
 					click: ui.createHandlerFn(this, 'handleRestart'),
+					tooltip: _('Restart container'),
 				}).render(),
 				new podmanUI.ButtonNew(constant.ICON.PAUSE, {
 					click: ui.createHandlerFn(this, 'handlePause'),
 					type: isPaused ? 'active' : '',
+					tooltip: _('Pause container'),
 				}).render(),
 				new podmanUI.ButtonNew(_('Delete'), {
 					click: ui.createHandlerFn(this, 'handleRemove'),

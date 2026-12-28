@@ -32,10 +32,22 @@ return podmanView.list.extend({
 		this.section.createForm = PodmanFormContainer;
 		this.section.handleRefreshCb = () => this.checkInitScripts();
 		this.section.toolbarExtraButtons = [
-			new podmanUI.Button(constant.ICON.START, ui.createHandlerFn(this, 'handleStart')).render(),
-			new podmanUI.Button(constant.ICON.STOP, ui.createHandlerFn(this, 'handleStop')).render(),
-			new podmanUI.Button(constant.ICON.RESTART, ui.createHandlerFn(this, 'handleRestart')).render(),
-			new podmanUI.Button(constant.ICON.PAUSE, ui.createHandlerFn(this, 'handlePause')).render(),
+			new podmanUI.ButtonNew(constant.ICON.START, {
+				click: ui.createHandlerFn(this, 'handleStart'),
+				tooltip: _('Start container'),
+			}).render(),
+			new podmanUI.ButtonNew(constant.ICON.STOP, {
+				click: ui.createHandlerFn(this, 'handleStop'),
+				tooltip: _('Stop container'),
+			}).render(),
+			new podmanUI.ButtonNew(constant.ICON.RESTART, {
+				click: ui.createHandlerFn(this, 'handleRestart'),
+				tooltip: _('Restart container'),
+			}).render(),
+			new podmanUI.ButtonNew(constant.ICON.PAUSE, {
+				click: ui.createHandlerFn(this, 'handlePause'),
+				tooltip: _('Pause container'),
+			}).render(),
 		];
 
 		let o;

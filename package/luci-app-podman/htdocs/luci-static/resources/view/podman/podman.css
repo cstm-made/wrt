@@ -429,3 +429,41 @@ td[data-widget="Podman.Form.SelectDummyValue"] .cbi-checkbox {
     white-space: pre;
     word-break: keep-all;
 }
+
+/* --- Button spacing & touch targets (buttons were too cramped) --- */
+
+/* List toolbar: gap-xs (4px) is far too tight for 7+ adjacent buttons */
+.list-toolbar {
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+/* Container detail header: action button row had no gap class at all */
+.container-toolbar .d-flex.align-center {
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+/* Modal footer: wider spacing and clearer separation from content
+   (overrides mt-sm gap-5 set in UIModal.render) */
+.modal .d-flex.justify-end {
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+/* Larger, easier-to-hit buttons across podman pages
+   (overrides LuCI's tight default padding) */
+.list-toolbar .cbi-button,
+.container-toolbar .cbi-button,
+.modal .cbi-button {
+    padding: .375rem .75rem;
+    min-height: 2rem;
+}
+
+/* Small screens: wrap toolbars left-aligned instead of overflowing */
+@media (max-width: 640px) {
+    .list-toolbar,
+    .container-toolbar .d-flex.align-center {
+        justify-content: flex-start;
+    }
+}
