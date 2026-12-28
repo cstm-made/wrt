@@ -440,7 +440,7 @@ td[data-widget="Podman.Form.SelectDummyValue"] .cbi-checkbox {
 
 /* Container detail header: action button row had no gap class at all */
 .container-toolbar .d-flex.align-center {
-    gap: .5rem;
+    gap: .625rem;
     flex-wrap: wrap;
 }
 

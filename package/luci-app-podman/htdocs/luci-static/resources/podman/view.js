@@ -267,14 +267,15 @@ const ViewContainer = ViewTabs.extend({
 
 	createHeader(name, isRunning, isStopped, isPaused) {
 		return E('div', { class: 'mb-sm container-toolbar' }, [
-			E('div', { class: 'd-flex align-start' }, [
+			E('div', { class: 'd-flex align-start gap-sm' }, [
 				E('h2', { class: 'mb-sm' }, [ name ]),
 				new podmanUI.ButtonNew(constant.ICON.BACK, {
 					click: () => this.redirectToList(),
 					type: 'none',
+					tooltip: _('Back'),
 				}).render(),
 			]),
-			E('div', { class: 'd-flex align-center' }, [
+			E('div', { class: 'd-flex align-center gap-sm flex-wrap' }, [
 				new podmanUI.ButtonNew(constant.ICON.START, {
 					click: ui.createHandlerFn(this, 'handleStart'),
 					type: isRunning ? 'active' : '',
