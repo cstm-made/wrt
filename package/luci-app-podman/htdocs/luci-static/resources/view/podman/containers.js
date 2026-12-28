@@ -180,9 +180,23 @@ return podmanView.list.extend({
 						}
 					).render();
 				} else if (initScriptStatus === 'disabled') {
-					initScriptIcon = new podmanUI.Tooltip(initScriptIcon, _('Start script disabled'), { class: 'border-0' }).render();
+					initScriptIcon = new podmanUI.Tooltip(
+						initScriptIcon,
+						_('Start script disabled\n\nClick to enable'),
+						{
+							class: 'border-0',
+							click: ui.createHandlerFn(this, 'handleToggleInitScript')
+						}
+					).render();
 				} else if (initScriptStatus === 'enabled') {
-					initScriptIcon = new podmanUI.Tooltip(initScriptIcon, _('Start on boot'), { class: 'border-0' }).render();
+					initScriptIcon = new podmanUI.Tooltip(
+						initScriptIcon,
+						_('Start on boot\n\nClick to disable'),
+						{
+							class: 'border-0',
+							click: ui.createHandlerFn(this, 'handleToggleInitScript')
+						}
+					).render();
 				}
 
 				if (iconEl) iconEl.replaceWith(initScriptIcon);
@@ -197,6 +211,24 @@ return podmanView.list.extend({
 
 		await container.generateInitScript();
 		await container.enableInitScript();
+
+		this.section.handleRefresh();
+	},
+
+	async handleToggleInitScript(event) {
+		const clickedIcon = event.target;
+		const recordRow = dom.parent(clickedIcon, 'tr');
+		const container = this.map.data.data[recordRow.getAttribute('data-sid')];
+
+		const status = await container.checkInitScript();
+
+		if (status === 'enabled') {
+			await container.disableInitScript();
+		} else if (status === 'disabled') {
+			await container.enableInitScript();
+		} else {
+			return;
+		}
 
 		this.section.handleRefresh();
 	},
