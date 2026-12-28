@@ -376,12 +376,23 @@ div.cbi-tooltip-container div.cbi-tooltip {
 }
 
 #log-lines {
-    width: 50px;
+    width: 70px;
 }
 
 #log-since,
 #log-until {
-    width: 100px;
+    width: 140px;
+}
+
+/* Logs toolbar: keep labels on one line and stop flex from crushing
+   the narrow number/date inputs into unreadable slivers */
+.logs-toolbar label {
+    white-space: nowrap;
+    flex: none;
+}
+
+.logs-toolbar .cbi-input-text {
+    flex: none;
 }
 
 #log-lines input,

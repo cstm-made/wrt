@@ -107,7 +107,7 @@ return podmanView.tabContent.extend({
 			tooltip: _('Start stream'),
 		}).render();
 
-		return E('div', { class: 'd-flex align-center mb-sm' }, [
+		return E('div', { class: 'logs-toolbar d-flex align-center mb-sm' }, [
 			E('label', { class: 'mr-xs' }, _('Number of lines')),
 			linesField,
 			'',
