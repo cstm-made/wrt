@@ -451,10 +451,18 @@ td[data-widget="Podman.Form.SelectDummyValue"] .cbi-checkbox {
     margin-top: 1rem;
 }
 
+/* Overview page action buttons: were rendered as adjacent block buttons
+   with no spacing at all */
+.overview-actions {
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
 /* Larger, easier-to-hit buttons across podman pages
    (overrides LuCI's tight default padding) */
 .list-toolbar .cbi-button,
 .container-toolbar .cbi-button,
+.overview-actions .cbi-button,
 .modal .cbi-button {
     padding: .375rem .75rem;
     min-height: 2rem;

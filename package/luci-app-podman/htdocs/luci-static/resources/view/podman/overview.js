@@ -56,7 +56,7 @@ return podmanView.base.extend({
 	},
 
 	createToolbar() {
-		return E('div', { class: 'overview-actions mb-sm' }, [
+		return E('div', { class: 'overview-actions mb-sm d-flex gap-sm' }, [
 			new podmanUI.Button(
 				_('Check for Updates'),
 				ui.createHandlerFn(this, 'handleAutoUpdate'),
