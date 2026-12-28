@@ -49,7 +49,11 @@ jobs:
           CONFIG_PACKAGE_luci-app-openlist=y
           CONFIG_PACKAGE_luci-i18n-openlist-zh-cn=y
           CONFIG_PACKAGE_cloudflared=y
+          CONFIG_PACKAGE_luci-app-cloudflared=y
+          CONFIG_PACKAGE_luci-i18n-cloudflared-zh-cn=y
           CONFIG_PACKAGE_microsocks=y
+          CONFIG_PACKAGE_luci-app-microsocks=y
+          CONFIG_PACKAGE_luci-i18n-microsocks-zh-cn=y
           CONFIG_PACKAGE_podman=y
           CONFIG_PACKAGE_luci-app-podman=y
           CONFIG_PACKAGE_luci-i18n-podman-zh-cn=y
@@ -65,7 +69,8 @@ jobs:
           grep -q "DEVICE_supergateway_s20p=y" .config || { echo "设备名不对,请检查上方输出"; exit 1; }
           grep -q "LUCI_LANG_zh_Hans=y" .config || { echo "LUCI_LANG_zh_Hans 未生效,翻译包不会生成"; exit 1; }
           for p in luci luci-compat luci-app-openlist luci-i18n-openlist-zh-cn \
-                   cloudflared microsocks \
+                   cloudflared luci-app-cloudflared luci-i18n-cloudflared-zh-cn \
+                   microsocks luci-app-microsocks luci-i18n-microsocks-zh-cn \
                    podman luci-app-podman luci-i18n-podman-zh-cn \
                    block-mount kmod-fs-ext4 e2fsprogs \
                    luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-package-manager-zh-cn; do
@@ -76,11 +81,20 @@ jobs:
         run: |
           make -j$(nproc) || make -j1 V=s
 
+      - name: 上传固件
+        uses: actions/upload-artifact@v4
+        with:
+          name: wrt-s20p-firmware
+          path: bin/targets/mediatek/filogic/
+
       - name: 提取 Podman 管理界面安装包
         run: |
           # Collect the luci-app-podman apks (plus rpcd-mod-ucode, which the
           # interface needs and stock firmware lacks) so they can be apk-installed
           # on an existing system without reflashing.
+          # NOTE: runs AFTER firmware upload on purpose - if this extraction
+          # fails, the firmware artifact is already published and we do not
+          # have to re-run the whole build just to get it.
           mkdir -p podman-luci-packages
           find bin/packages -type f \( \
             -name 'luci-app-podman*.apk' -o \
@@ -89,12 +103,6 @@ jobs:
             -exec cp {} podman-luci-packages/ \;
           ls -la podman-luci-packages/
           [ "$(ls podman-luci-packages/*.apk 2>/dev/null | wc -l)" -ge 3 ] || { echo "提取的 apk 数量不足"; exit 1; }
-
-      - name: 上传固件
-        uses: actions/upload-artifact@v4
-        with:
-          name: wrt-s20p-firmware
-          path: bin/targets/mediatek/filogic/
 
       - name: 上传 Podman 管理界面包
         uses: actions/upload-artifact@v4
