@@ -479,6 +479,15 @@ td[data-widget="Podman.Form.SelectDummyValue"] .cbi-checkbox {
     margin-left: .25rem;
 }
 
+/* Flex rows inside the container detail tabs - the Info tab init-script
+   button row (icon/Show/Generate), the Network connect row and the Logs
+   toolbar (lines/since/until/clear/stop/play) all render children with
+   zero gap between buttons */
+.tab-pane .d-flex {
+    gap: .375rem;
+    flex-wrap: wrap;
+}
+
 /* Small screens: wrap toolbars left-aligned instead of overflowing */
 @media (max-width: 640px) {
     .list-toolbar,
