@@ -468,6 +468,17 @@ td[data-widget="Podman.Form.SelectDummyValue"] .cbi-checkbox {
     min-height: 2rem;
 }
 
+/* Container detail view tabs (Info/Resources/Stats/Processes/Logs/Inspect):
+   the theme gives tab links only 0 10px padding and no gap between tabs -
+   open them up for easier scanning and clicking */
+.cbi-tabmenu > li > a {
+    padding: 0 1rem;
+}
+
+.cbi-tabmenu > li + li {
+    margin-left: .25rem;
+}
+
 /* Small screens: wrap toolbars left-aligned instead of overflowing */
 @media (max-width: 640px) {
     .list-toolbar,
