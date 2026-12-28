@@ -10,6 +10,7 @@
 'require podman.form as podmanForm';
 'require podman.view as podmanView';
 'require podman.form.container as PodmanFormContainer';
+'require podman.model.Container as Container';
 
 /**
  * Manage podman containers
@@ -32,7 +33,7 @@ return podmanView.list.extend({
 		this.section.createForm = PodmanFormContainer;
 		this.section.handleRefreshCb = () => {
 			this.checkInitScripts();
-			this.checkMounts();
+			this.checkDetails();
 		};
 		this.section.toolbarExtraButtons = [
 			new podmanUI.ButtonNew(constant.ICON.START, {
@@ -63,7 +64,7 @@ return podmanView.list.extend({
 
 		o = this.section.option(podmanForm.field.DummyValue, 'Image', _('Image'));
 		o.cfgdatavalue = (container) => container.getImageName();
-		o.width = '21%';
+		o.width = '19%';
 
 		o = this.section.option(podmanForm.field.DummyValue, 'Tag', _('Tag'));
 		o.cfgdatavalue = (container) => container.getImageTag();
@@ -71,16 +72,20 @@ return podmanView.list.extend({
 		o.cfgtt = (imageTag) => imageTag.length > 10 ? imageTag : '';
 		o.width = '9%';
 
+		o = this.section.option(podmanForm.field.DummyValue, 'Ports', _('Ports'));
+		o.cfgvalue = () => E('span', { class: 'ports-cell' }, '...');
+		o.width = '12%';
+
 		o = this.section.option(podmanForm.field.DummyValue, 'Mounts', _('Mounts'));
 		o.cfgvalue = () => E('span', { class: 'mounts-cell' }, '...');
-		o.width = '18%';
+		o.width = '14%';
 
 		o = this.section.option(podmanForm.field.DummyValue, 'State', _('Status'));
 		o.cfgdatavalue = (container) => container.getStateBadge();
 		o.width = '8%';
 
 		o = this.section.option(podmanForm.field.TimestampDummyValue, 'StartedAt', _('Started At'));
-		o.width = '14%';
+		o.width = '13%';
 
 		o = this.section.option(podmanForm.field.DummyValue, 'InitScript', _('Boot'));
 		o.cfgvalue = () => E('span', { class: 'autostart-status autostart-' }, '...');
@@ -89,26 +94,48 @@ return podmanView.list.extend({
 
 	transformMap(map) {
 		this.checkInitScripts(map);
-		this.checkMounts(map);
+		this.checkDetails(map);
 		return map;
 	},
 
 	/**
-	 * Fetch each container's mounts via inspect (the list API does not
-	 * return them) and fill the Mounts column placeholders. The host
-	 * (router) path is the primary text; the full mapping is the tooltip.
+	 * Fetch each container's mounts and port mappings via a single
+	 * inspect per container (the list API returns neither) and fill the
+	 * Mounts and Ports column placeholders. The host (router) path is
+	 * the primary mounts text; the full mapping is the tooltip. Ports
+	 * render as hostPort→containerPort.
 	 */
-	async checkMounts(renderedTable) {
+	async checkDetails(renderedTable) {
 		const data = this.map.data.data;
 
 		for (const [key, container] of Object.entries(data)) {
 			container.inspect().then((inspectData) => {
-				const cellEl = (renderedTable || document)
-					.querySelector(`tr[data-sid="${key}"] td[data-name="Mounts"] .mounts-cell`);
+				const root = renderedTable || document;
 
-				if (cellEl) dom.content(cellEl, this.renderMountsCell(inspectData.Mounts || []));
+				const mountsEl = root
+					.querySelector(`tr[data-sid="${key}"] td[data-name="Mounts"] .mounts-cell`);
+				if (mountsEl) dom.content(mountsEl, this.renderMountsCell(inspectData.Mounts || []));
+
+				const portsEl = root
+					.querySelector(`tr[data-sid="${key}"] td[data-name="Ports"] .ports-cell`);
+				if (portsEl) dom.content(portsEl, this.renderPortsCell(inspectData));
 			}).catch(() => {});
 		}
+	},
+
+	renderPortsCell(inspectData) {
+		const ports = Container.getSingleton(inspectData)
+			.getPorts()
+			.filter((port) => port.hostPort);
+
+		if (ports.length === 0) {
+			return '-';
+		}
+
+		return ports.map((port, i) => E('span', {}, [
+			i > 0 ? E('br') : '',
+			`${port.hostPort}→${port.port}`,
+		]));
 	},
 
 	renderMountsCell(mounts) {
