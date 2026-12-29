@@ -35,10 +35,6 @@ return podmanView.list.extend({
 		o = this.section.option(podmanForm.field.LinkDummyValue, 'name', _('Name'));
 		o.click = (_value, net) => this.section.handleInspect(net);
 
-		o = this.section.option(podmanForm.field.DummyValue, 'Int', _('Int'));
-		o.cfgdatavalue = (net) => this.getIntegrationIcon(net);
-		o.width = '5%';
-
 		o = this.section.option(podmanForm.field.DummyValue, 'driver', _('Driver'));
 		o.width = '10%';
 
@@ -68,61 +64,18 @@ return podmanView.list.extend({
 			return this.section.showNoneSelectedWarning();
 		}
 
-		const checkboxRemoveIntegration = new ui.Checkbox('1', { hiddenname: 'remove-integration' });
-		const checkboxNode = checkboxRemoveIntegration.render();
-		const checkboxId = checkboxNode.querySelector('input[type="checkbox"]').id;
-
 		this.confirm([
 			E('p', {}, _('Are you sure to delete the records?')),
-			E('div', { class: 'd-flex align-center checkbox-with-label' }, [
-				checkboxNode,
-				E('label', { for: checkboxId }, _('Remove OpenWrt integration')),
-			]),
 		], async () => {
 			for (const [i, item] of selected.entries()) {
 				this.loading(_('Deleting records: %s/%s').format(i + 1, selected.length));
 
 				await item.remove();
-				if (checkboxRemoveIntegration.getValue() === '1') {
-					await item.integrationRemove();
-				}
 			}
 
 			ui.hideModal();
 			this.section.handleRefresh();
 		});
 	},
-
-	async getIntegrationIcon(net) {
-		const { hasInterface, hasDevice, hasDnsmasqExclusion } = await net.integrationCheck();
-
-		if (hasInterface && hasDevice && hasDnsmasqExclusion) {
-			return new podmanUI.Tooltip('✅', _('OpenWrt integration exists\n\nClick to remove'), {
-				click: () => {
-					this.confirm([
-						E('p', {}, _('Are you sure to remove integration?')),
-					], async () => {
-						await net.integrationRemove();
-						this.section.handleRefresh();
-					});
-				},
-			}).render();
-		}
-
-		const tooltip = [];
-		tooltip.push(_('OpenWrt integration incomplete'));
-		tooltip.push('');
-		tooltip.push(`${_('Interface')}: ${String(hasInterface)}`);
-		tooltip.push(`${_('Device')}: ${String(hasDevice)}`);
-		if (await net.hasDnsmasq()) {
-			tooltip.push(`${_('Dnsmasq')}: ${String(hasDnsmasqExclusion)}`);
-		}
-		tooltip.push('');
-		tooltip.push(_('Click icon to repair'));
-
-		return new podmanUI.Tooltip('❌', tooltip.join('\n'), {
-			click: () =>
-				net.integrationRepair().then(() => this.section.handleRefresh()),
-		}).render();
-	}
 });
+
