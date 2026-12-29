@@ -69,6 +69,20 @@ jobs:
           CONFIG_PACKAGE_block-mount=y
           CONFIG_PACKAGE_kmod-fs-ext4=y
           CONFIG_PACKAGE_e2fsprogs=y
+          CONFIG_PACKAGE_fullconenat-sonic=y
+          CONFIG_PACKAGE_luci-app-fullconenat-sonic=y
+          CONFIG_PACKAGE_luci-i18n-fullconenat-sonic-zh-cn=y
+          CONFIG_PACKAGE_gecoosac=y
+          CONFIG_PACKAGE_luci-app-gecoosac=y
+          CONFIG_PACKAGE_luci-i18n-gecoosac-zh-cn=y
+          CONFIG_PACKAGE_luci-app-homeproxy=y
+          CONFIG_PACKAGE_luci-i18n-homeproxy-zh-cn=y
+          CONFIG_PACKAGE_luci-app-autoreboot=y
+          CONFIG_PACKAGE_luci-i18n-autoreboot-zh-cn=y
+          CONFIG_PACKAGE_luci-app-diskmanager=y
+          CONFIG_PACKAGE_luci-i18n-diskmanager-zh-cn=y
+          CONFIG_PACKAGE_luci-app-router-tool=y
+          CONFIG_PACKAGE_luci-i18n-router-tool-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-package-manager-zh-cn=y
@@ -85,6 +99,12 @@ jobs:
                    ttyd luci-app-ttyd luci-i18n-ttyd-zh-cn \
                    luci-app-filemanager luci-i18n-filemanager-zh-cn \
                    block-mount kmod-fs-ext4 e2fsprogs \
+                   fullconenat-sonic luci-app-fullconenat-sonic luci-i18n-fullconenat-sonic-zh-cn \
+                   gecoosac luci-app-gecoosac luci-i18n-gecoosac-zh-cn \
+                   luci-app-homeproxy luci-i18n-homeproxy-zh-cn \
+                   luci-app-autoreboot luci-i18n-autoreboot-zh-cn \
+                   luci-app-diskmanager luci-i18n-diskmanager-zh-cn \
+                   luci-app-router-tool luci-i18n-router-tool-zh-cn \
                    luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-package-manager-zh-cn; do
             grep -q "CONFIG_PACKAGE_$p=y" .config || { echo "包 $p 未启用,检查依赖是否缺失"; exit 1; }
           done
