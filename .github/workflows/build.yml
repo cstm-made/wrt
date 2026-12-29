@@ -57,6 +57,11 @@ jobs:
           CONFIG_PACKAGE_podman=y
           CONFIG_PACKAGE_luci-app-podman=y
           CONFIG_PACKAGE_luci-i18n-podman-zh-cn=y
+          CONFIG_PACKAGE_ttyd=y
+          CONFIG_PACKAGE_luci-app-ttyd=y
+          CONFIG_PACKAGE_luci-i18n-ttyd-zh-cn=y
+          CONFIG_PACKAGE_luci-app-filemanager=y
+          CONFIG_PACKAGE_luci-i18n-filemanager-zh-cn=y
           CONFIG_PACKAGE_block-mount=y
           CONFIG_PACKAGE_kmod-fs-ext4=y
           CONFIG_PACKAGE_e2fsprogs=y
@@ -72,6 +77,8 @@ jobs:
                    cloudflared luci-app-cloudflared luci-i18n-cloudflared-zh-cn \
                    microsocks luci-app-microsocks luci-i18n-microsocks-zh-cn \
                    podman luci-app-podman luci-i18n-podman-zh-cn \
+                   ttyd luci-app-ttyd luci-i18n-ttyd-zh-cn \
+                   luci-app-filemanager luci-i18n-filemanager-zh-cn \
                    block-mount kmod-fs-ext4 e2fsprogs \
                    luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-package-manager-zh-cn; do
             grep -q "CONFIG_PACKAGE_$p=y" .config || { echo "包 $p 未启用,检查依赖是否缺失"; exit 1; }
