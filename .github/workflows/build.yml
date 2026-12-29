@@ -69,6 +69,16 @@ jobs:
           CONFIG_PACKAGE_block-mount=y
           CONFIG_PACKAGE_kmod-fs-ext4=y
           CONFIG_PACKAGE_e2fsprogs=y
+          CONFIG_PACKAGE_sing-box=y
+          CONFIG_PACKAGE_luci-app-firewall=y
+          CONFIG_PACKAGE_kmod-fs-exfat=y
+          CONFIG_PACKAGE_exfat-fsck=y
+          CONFIG_PACKAGE_exfat-mkfs=y
+          CONFIG_PACKAGE_kmod-fs-ntfs=y
+          CONFIG_PACKAGE_kmod-fs-vfat=y
+          CONFIG_PACKAGE_nvme-cli=y
+          CONFIG_PACKAGE_smartmontools=y
+          CONFIG_PACKAGE_smartmontools-drivedb=y
           CONFIG_PACKAGE_fullconenat-sonic=y
           CONFIG_PACKAGE_luci-app-fullconenat-sonic=y
           CONFIG_PACKAGE_luci-i18n-fullconenat-sonic-zh-cn=y
@@ -99,6 +109,9 @@ jobs:
                    ttyd luci-app-ttyd luci-i18n-ttyd-zh-cn \
                    luci-app-filemanager luci-i18n-filemanager-zh-cn \
                    block-mount kmod-fs-ext4 e2fsprogs \
+                   sing-box luci-app-firewall \
+                   kmod-fs-exfat exfat-fsck exfat-mkfs kmod-fs-ntfs kmod-fs-vfat \
+                   nvme-cli smartmontools smartmontools-drivedb \
                    fullconenat-sonic luci-app-fullconenat-sonic luci-i18n-fullconenat-sonic-zh-cn \
                    gecoosac luci-app-gecoosac luci-i18n-gecoosac-zh-cn \
                    luci-app-homeproxy luci-i18n-homeproxy-zh-cn \
