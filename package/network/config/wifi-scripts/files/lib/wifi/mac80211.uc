@@ -234,6 +234,7 @@ function generate() {
 				encryption: defaults?.encryption || (sae ? 'sae+ccmp' : 'psk2+ccmp'),
 				ieee80211w: sae ? '2' : null,
 				key: defaults?.key || (ap_defaults && preset ? preset.key : '1234567890'),
+				hidden: '1',
 				disabled: needs_country ? '1' : '0'
 			});
 			// Insert only the new pair. Existing sections keep their relative order.
