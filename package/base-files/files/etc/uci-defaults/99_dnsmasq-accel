@@ -9,6 +9,19 @@
 # locally and break them. github.com publishes no AAAA record, so the
 # upstream answer is empty either way.
 # Re-run IP optimization and edit /etc/dnsmasq.conf if links degrade.
+#
+# dash.cloudflare.com backup pool (CloudflareSpeedTest 2026-12-30, all IPs
+# verified reachable + serving dash; most ISP routes block most CF IPs):
+#   104.17.148.247  173ms 20.15MB/s SJC  (current pick)
+#   104.17.136.201  201ms 16.69MB/s SJC  (previous pick)
+#   104.20.28.196   184ms 12.70MB/s HKG
+#   104.21.41.132   185ms 12.60MB/s HKG
+#   162.159.136.103 183ms 12.01MB/s HKG
+#   104.21.39.5     182ms 11.93MB/s HKG
+#   162.159.135.145 185ms 11.31MB/s HKG
+#   162.159.150.208 184ms 10.40MB/s HKG
+#   104.20.24.201   181ms 10.14MB/s HKG
+#   104.21.43.108   184ms  6.94MB/s HKG
 
 CONF=/etc/dnsmasq.conf
 touch "$CONF"
@@ -18,7 +31,7 @@ if ! grep -q 'host-record=github.com' "$CONF"; then
 
 # --- GitHub / Cloudflare acceleration (optimized fixed IPs) ---
 host-record=github.com,20.27.177.113
-host-record=dash.cloudflare.com,104.17.136.201
+host-record=dash.cloudflare.com,104.17.148.247
 # serve dash.cloudflare.com locally -> AAAA never goes upstream
 local=/dash.cloudflare.com/
 EOF
