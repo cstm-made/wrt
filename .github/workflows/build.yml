@@ -93,6 +93,9 @@ jobs:
           CONFIG_PACKAGE_luci-i18n-diskmanager-zh-cn=y
           CONFIG_PACKAGE_luci-app-router-tool=y
           CONFIG_PACKAGE_luci-i18n-router-tool-zh-cn=y
+          CONFIG_PACKAGE_cdnspeedtest=y
+          CONFIG_PACKAGE_luci-app-cloudflarespeedtest=y
+          CONFIG_PACKAGE_luci-i18n-cloudflarespeedtest-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y
           CONFIG_PACKAGE_luci-i18n-package-manager-zh-cn=y
@@ -117,7 +120,8 @@ jobs:
                    luci-app-homeproxy luci-i18n-homeproxy-zh-cn \
                    luci-app-autoreboot luci-i18n-autoreboot-zh-cn \
                    luci-app-diskmanager luci-i18n-diskmanager-zh-cn \
-                   luci-app-router-tool luci-i18n-router-tool-zh-cn \
+                    luci-app-router-tool luci-i18n-router-tool-zh-cn \
+                    cdnspeedtest luci-app-cloudflarespeedtest luci-i18n-cloudflarespeedtest-zh-cn \
                    luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-package-manager-zh-cn; do
             grep -q "CONFIG_PACKAGE_$p=y" .config || { echo "包 $p 未启用,检查依赖是否缺失"; exit 1; }
           done
