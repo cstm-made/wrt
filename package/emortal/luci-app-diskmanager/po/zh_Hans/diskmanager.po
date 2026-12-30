@@ -1,0 +1,880 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-diskmanager\n"
+"Language-Team: Rafał Wabik (IceG)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%s · Current %s · Maximum %s"
+msgstr "%s · 当前 %s · 最大 %s"
+
+msgid ""
+"%s: A protected partition was formatted on this disk. Formatting takes "
+"effect immediately. Verify the changes before rebooting."
+msgstr "%s 上的受保护分区已执行格式化。格式化会立即写入，请在重启前核对操作。"
+
+msgid ""
+"%s: Partition changes will take effect after reboot. Verify the new "
+"partition table before rebooting. An incorrect layout can brick the device."
+msgstr ""
+"%s 的分区调整将在重启后生效。请在重启前核对新分区表，布局错误可能导致设备变"
+"砖。"
+
+msgid "A selected partition is mounted or in use."
+msgstr "所选分区中有正在挂载或使用的分区。"
+
+msgid "A selected partition is used by the system or is read-only."
+msgstr "所选分区中有系统正在使用的分区或只读分区。"
+
+msgid "ATA/SATA Drivers"
+msgstr "ATA/SATA 驱动"
+
+msgid "Actions on partitions"
+msgstr "分区操作"
+
+msgid "Airflow Temperature"
+msgstr "气流温度"
+
+msgid "All four MBR primary partition slots are in use."
+msgstr "MBR 的四个主分区位置均已使用。"
+
+msgid "An extended partition cannot hold a filesystem."
+msgstr "扩展分区不能直接容纳文件系统。"
+
+msgid "An unselected partition is between the selected partitions."
+msgstr "所选分区之间存在未勾选的分区。"
+
+# SMART
+msgid "Attribute"
+msgstr "属性"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Available Reserved Space"
+msgstr "可用保留空间"
+
+msgid "Available Spare"
+msgstr "可用备用"
+
+msgid "Available Spare Threshold"
+msgstr "可用备用阈值"
+
+msgid "Average W/E Cycle"
+msgstr "平均写入/擦除循环"
+
+msgid "Calibration Retry Count"
+msgstr "校准重试次数"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Clear selection"
+msgstr "清除勾选"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Configuration"
+msgstr "配置"
+
+msgid "Controller Busy Time"
+msgstr "控制器忙碌时间"
+
+msgid "Could not start the disk operation."
+msgstr "无法启动磁盘操作。"
+
+msgid "Create"
+msgstr "创建"
+
+msgid "Create Partition"
+msgstr "创建分区"
+
+msgid "Creating partition..."
+msgstr "正在创建分区..."
+
+# NVMe
+msgid "Critical Warning"
+msgstr "严重警告"
+
+msgid "Current Pending Sector"
+msgstr "不稳定扇区"
+
+msgid "Data Address Mark Errors"
+msgstr "数据地址标记错误"
+
+msgid "Data Units Read"
+msgstr "读取数据单元"
+
+msgid "Data Units Written"
+msgstr "写入数据单元"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete Partition"
+msgstr "删除分区"
+
+msgid "Deleting partition..."
+msgstr "正在删除分区..."
+
+msgid "Device Model"
+msgstr "设备型号"
+
+msgid "Disk"
+msgstr "磁盘"
+
+msgid "Disk Manager"
+msgstr "磁盘管理器"
+
+msgid "Disk Manager Log"
+msgstr "磁盘管理器日志"
+
+msgid "Disk Manager Warning"
+msgstr "磁盘管理器警告"
+
+msgid "Disk Shift"
+msgstr "磁盘偏移"
+
+msgid "Disk operation failed."
+msgstr "磁盘操作失败。"
+
+msgid "Disk wiped successfully"
+msgstr "磁盘已清理"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Download Partition Table"
+msgstr "下载分区表"
+
+msgid "Download Previous Table"
+msgstr "下载调整前的分区表"
+
+msgid "Drive Temperature"
+msgstr "驱动器温度"
+
+msgid "End-to-End Error"
+msgstr "端到端错误"
+
+msgid "Endurance Remaining"
+msgstr "剩余耐久性"
+
+msgid "Enter a mount point."
+msgstr "请输入挂载点。"
+
+msgid "Erase Fail Count"
+msgstr "擦除失败计数"
+
+msgid "Erase Fail Count Total"
+msgstr "擦除失败计数"
+
+msgid "Error Log Entries"
+msgstr "错误日志条目"
+
+msgid "Ext volume labels are limited to 16 bytes."
+msgstr "Ext 卷标最多 16 字节。"
+
+msgid "Extended"
+msgstr "扩展分区"
+
+msgid "FAILED"
+msgstr "失败"
+
+msgid "FAT volume labels are limited to 11 bytes."
+msgstr "FAT 卷标最多 11 字节。"
+
+msgid "File system"
+msgstr "文件系统"
+
+msgid "Firmware Version"
+msgstr "固件版本"
+
+msgid "Flying Height"
+msgstr "磁头飞行高度"
+
+msgid "Format"
+msgstr "格式化"
+
+msgid "Format Partition"
+msgstr "格式化分区"
+
+msgid "Formatting erases all data on the following partitions."
+msgstr "格式化将清除以下分区中的全部数据。"
+
+msgid "Formatting partition..."
+msgstr "正在格式化分区..."
+
+msgid "Free Fall Sensor"
+msgstr "自由落体传感器"
+
+msgid "G-Sense Error Rate"
+msgstr "G感应错误率"
+
+msgid "GMR Head Amplitude"
+msgstr "GMR磁头振幅"
+
+msgid "Grown Bad Block Count"
+msgstr "新增坏块数"
+
+msgid "Hardware ECC Recovered"
+msgstr "硬件ECC已恢复"
+
+msgid "Head Flying Hours"
+msgstr "磁头飞行小时数"
+
+msgid "Head Health"
+msgstr "磁头状态"
+
+msgid "High Fly Writes"
+msgstr "高飞写入"
+
+msgid "Host Read Commands"
+msgstr "主机读取命令"
+
+msgid "Host Write Commands"
+msgstr "主机写入命令"
+
+msgid "Host Writes 32MiB"
+msgstr "主机写入(32MiB)"
+
+msgid "Id"
+msgstr "Id"
+
+msgid "Installed"
+msgstr "已安装"
+
+msgid "Install…"
+msgstr "安装…"
+
+msgid "Invalid partition size."
+msgstr "分区大小无效。"
+
+msgid "Invalid reserved space."
+msgstr "预留空间无效。"
+
+msgid "Keep %s and remove the following partitions and their data."
+msgstr "保留 %s，删除以下分区及其数据。"
+
+msgctxt "Disk Manager partition table"
+msgid "Label"
+msgstr "标签"
+
+msgid "Lifetime Reads GiB"
+msgstr "读取数据(GiB)"
+
+msgid "Lifetime Writes GiB"
+msgstr "写入数据(GiB)"
+
+msgid "Linux file systems"
+msgstr "Linux 文件系统"
+
+msgid "Load Cycle Count"
+msgstr "磁头停靠循环次数"
+
+msgid "Load Friction"
+msgstr "加载摩擦"
+
+msgid "Load Retry Count"
+msgstr "加载重试次数"
+
+msgid "Load-in Time"
+msgstr "加载时间"
+
+msgid "Load/Unload Retry Count"
+msgstr "停靠/解除停靠重试次数"
+
+msgid "Loaded Hours"
+msgstr "非停靠运行时间"
+
+msgid "Loading S.M.A.R.T. data..."
+msgstr "正在加载 S.M.A.R.T. 数据..."
+
+msgid "Loading disk information..."
+msgstr "正在加载磁盘信息..."
+
+msgid "Lock"
+msgstr "锁定"
+
+msgid "Logical"
+msgstr "逻辑分区"
+
+msgid "Manage disks and partitions"
+msgstr "管理磁盘与分区"
+
+msgid "Maximum W/E Cycle"
+msgstr "最大写入/擦除循环"
+
+msgid "Media Errors"
+msgstr "介质错误"
+
+msgid "Media Wearout Indicator"
+msgstr "介质磨损指示器"
+
+msgid "Merge"
+msgstr "合并"
+
+msgid "Merge Partitions"
+msgstr "合并分区"
+
+msgid "Merge unavailable. %s"
+msgstr "无法合并。%s"
+
+msgid "Merging partitions..."
+msgstr "正在合并分区…"
+
+msgid "Minimum W/E Cycle"
+msgstr "最小写入/擦除循环"
+
+msgid "Mount"
+msgstr "挂载"
+
+msgid "Mount Point"
+msgstr "挂载点"
+
+msgid "Mount Status"
+msgstr "挂载状态"
+
+msgid "Mount options"
+msgstr "挂载选项"
+
+msgid "Mount point"
+msgstr "挂载点"
+
+msgid "Mounted"
+msgstr "已挂载"
+
+msgid "Mounted to %s"
+msgstr "已挂载到 %s"
+
+msgid "Mounting actions"
+msgstr "挂载操作"
+
+msgid "Mounting..."
+msgstr "正在挂载…"
+
+msgid "Multi Zone Error Rate"
+msgstr "多区错误率"
+
+msgid "NAND Writes 32MiB"
+msgstr "NAND写入(32MiB)"
+
+msgid "NVMe Drivers"
+msgstr "NVMe 驱动"
+
+msgid "No disk selected."
+msgstr "未选择磁盘。"
+
+msgid "No filesystem formatting tools are installed."
+msgstr "尚未安装文件系统格式化工具。"
+
+msgid "No partitions found."
+msgstr "未找到分区。"
+
+msgid "No supported disks found."
+msgstr "未找到受支持的磁盘。"
+
+msgid "Not mounted"
+msgstr "未挂载"
+
+msgid "Offline Seek Performance"
+msgstr "离线寻道性能"
+
+msgid "Offline Uncorrectable"
+msgstr "离线不可纠正扇区"
+
+msgid ""
+"Only the end of the running rootfs will move. The new size takes effect "
+"after reboot. Check the layout and firmware before flashing."
+msgstr "仅扩大运行中 rootfs 的末端，重启后生效。请在刷机前核对分区布局和固件。"
+
+msgid ""
+"Only the partition table will change. The new size takes effect after reboot."
+msgstr "仅调整分区表，新大小将在重启后生效。"
+
+msgid ""
+"Only the partition table will change. The new size takes effect after "
+"reboot. Shrinking the partition can truncate existing data."
+msgstr "仅调整分区表，新大小将在重启后生效。缩小分区可能截断已有数据。"
+
+msgid "Optional"
+msgstr "可选"
+
+msgid "Other partitions"
+msgstr "其他分区"
+
+msgid "PASSED"
+msgstr "通过"
+
+msgid "POR Recovery Count"
+msgstr "POR恢复次数"
+
+msgid "Packages & Drivers"
+msgstr "软件包和驱动程序"
+
+msgid "Partition %d"
+msgstr "分区 %d"
+
+msgid "Partition Layout"
+msgstr "分区布局"
+
+msgid "Partition created successfully"
+msgstr "分区创建成功"
+
+msgid "Partition deleted successfully"
+msgstr "分区删除成功"
+
+msgid "Partition formatted successfully"
+msgstr "分区格式化成功"
+
+msgid "Partition resized successfully"
+msgstr "已调整分区大小"
+
+msgid "Partition table"
+msgstr "分区表"
+
+msgid "Partition type"
+msgstr "分区类型"
+
+msgid "Partitions"
+msgstr "分区"
+
+msgid "Partitions merged successfully"
+msgstr "分区已合并"
+
+msgid "Path"
+msgstr "路径"
+
+msgid "Percentage Lifetime Remaining"
+msgstr "剩余寿命百分比"
+
+msgid "Percentage Rated Life Used"
+msgstr "已用额定寿命百分比"
+
+msgid "Percentage Used"
+msgstr "使用百分比"
+
+msgid "Power Cycle Count"
+msgstr "电源循环次数"
+
+msgid "Power Cycles"
+msgstr "电源循环"
+
+msgid "Power On Hours"
+msgstr "通电小时数"
+
+msgid "Power On Hours and Milliseconds"
+msgstr "通电时间(小时和毫秒)"
+
+msgid "Power-Off Retract Count"
+msgstr "断电时磁头收回次数"
+
+msgid "Primary"
+msgstr "主分区"
+
+msgid "Program Fail Count"
+msgstr "编程失败计数"
+
+msgid "Program Fail Count Total"
+msgstr "写入失败计数"
+
+msgid "Protected"
+msgstr "受保护"
+
+msgid "Raw"
+msgstr "原始值"
+
+# SMART & Disk Info
+msgid "Raw Read Error Rate"
+msgstr "原始读取错误率"
+
+msgid "Read Channel Margin"
+msgstr "读取通道裕量"
+
+msgid "Read Error Retry Rate"
+msgstr "读取重试率"
+
+msgid "Read Soft Error Rate"
+msgstr "软读取错误率"
+
+msgid "Reallocated Event Count"
+msgstr "重新分配事件计数"
+
+msgid "Reallocated Sector Count"
+msgstr "重新分配扇区计数"
+
+msgid "Reboot to activate the new partition table before accessing this disk."
+msgstr "请先重启以应用新分区表，再执行该磁盘操作。"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Refresh the disk to verify the selected partitions."
+msgstr "请刷新磁盘以核对所选分区。"
+
+msgid "Remaining Life"
+msgstr "剩余寿命"
+
+msgid "Remaining Life Left"
+msgstr "剩余寿命"
+
+msgid "Remaining Lifetime Percentage"
+msgstr "剩余寿命百分比"
+
+msgid "Remove the following partition entries?"
+msgstr "删除以下分区条目？"
+
+msgid "Remove the partition table and filesystem signatures from %s?"
+msgstr "清除 %s 上的分区表和文件系统签名？"
+
+msgid "Reported Uncorrectable Errors"
+msgstr "报告的不可纠正错误"
+
+# Reserved space
+msgid "Reserved space"
+msgstr "预留空间"
+
+msgid "Resize"
+msgstr "调整大小"
+
+msgctxt "Disk Manager partition action"
+msgid "Resize"
+msgstr "调整"
+
+msgid "Resize Partition"
+msgstr "调整分区大小"
+
+msgid "Resizing partition..."
+msgstr "正在调整分区大小…"
+
+msgid "Rotation Rate"
+msgstr "转速"
+
+msgid "Run Out Cancel"
+msgstr "溢出取消"
+
+msgid "Runtime Bad Block"
+msgstr "坏块"
+
+msgid "S.M.A.R.T. Status"
+msgstr "S.M.A.R.T. 状态"
+
+msgid "S.M.A.R.T. Tools"
+msgstr "S.M.A.R.T. 工具"
+
+msgid "S.M.A.R.T. data is unavailable for this device."
+msgstr "此设备没有可用的 S.M.A.R.T. 数据。"
+
+msgid "SSD Life Left"
+msgstr "SSD剩余寿命"
+
+msgid "SSD Protect Mode"
+msgstr "SSD保护模式"
+
+msgid "Seek Error Rate"
+msgstr "寻道错误率"
+
+msgid "Seek Time Performance"
+msgstr "寻道时间性能"
+
+msgid "Select a disk to view its partitions"
+msgstr "选择磁盘以查看其分区"
+
+msgid "Select a protected partition to unlock or lock."
+msgstr "请选择要解锁或锁定的保护分区。"
+
+msgid ""
+"Select all logical partitions inside the extended partition to delete it."
+msgstr "删除扩展分区时，请同时勾选其内的所有逻辑分区。"
+
+msgid "Select at least two partitions to merge."
+msgstr "请至少勾选两个分区进行合并。"
+
+msgid "Select one or more partitions."
+msgstr "请勾选一个或多个分区。"
+
+msgid "Select one partition."
+msgstr "请只勾选一个分区。"
+
+msgid "Select one unallocated region."
+msgstr "请勾选一处未分配空间。"
+
+msgid ""
+"Select primary partitions or logical partitions from the same extended "
+"partition."
+msgstr "请选择主分区，或同一个扩展分区内的逻辑分区。"
+
+msgid "Selected partitions: %d"
+msgstr "已勾选 %d 个分区"
+
+msgid "Serial Number"
+msgstr "序列号"
+
+msgid "Shock Count Write Operation"
+msgstr "写入时冲击次数"
+
+msgid "Shock During Write"
+msgstr "写入时冲击"
+
+msgid "Shock Rate Write Operation"
+msgstr "写入时冲击率"
+
+msgid "Show"
+msgstr "查看"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Soft ECC Correction"
+msgstr "软ECC纠正"
+
+msgid "Soft Read Error Rate"
+msgstr "软读取错误率"
+
+msgid "Solid State Device"
+msgstr "固态硬盘"
+
+msgid "Spin Buzz"
+msgstr "启动噪音"
+
+msgid "Spin High Current"
+msgstr "启动高电流"
+
+msgid "Spin Retry Count"
+msgstr "启动重试次数"
+
+msgid "Spin Up Time"
+msgstr "启动时间"
+
+msgid "Start Stop Count"
+msgstr "启动/停止次数"
+
+msgid "Swap"
+msgstr "交换分区"
+
+msgid "System or read-only"
+msgstr "系统或只读"
+
+msgid "TA Increase Count"
+msgstr "TA增加计数"
+
+msgid "Temperature"
+msgstr "温度"
+
+msgid "Temperature Case"
+msgstr "外壳温度"
+
+msgid "Temperature Celsius"
+msgstr "温度"
+
+msgid "Temperature Exceed Count"
+msgstr "温度超标次数"
+
+msgid "The aligned free region is too small."
+msgstr "对齐后的空闲空间过小。"
+
+msgid "The disk is blank, protected or in use."
+msgstr "磁盘为空、受保护或正在占用。"
+
+msgid "The disk is read-only or in use as a whole device."
+msgstr "磁盘为只读或正被整盘使用。"
+
+msgid "The new partition table takes effect after reboot."
+msgstr "新分区表将在重启后生效。"
+
+msgid "The partition table could not be verified."
+msgstr "无法核对分区表。"
+
+msgid "The partition table does not allow creating a partition here."
+msgstr "当前分区表不允许在此创建分区。"
+
+msgid "The partition table is not editable."
+msgstr "当前分区表不可编辑。"
+
+msgid "The running rootfs can only be expanded."
+msgstr "运行中的 rootfs 只支持扩容。"
+
+msgid "The running rootfs must be the first partition in a merge."
+msgstr "合并时，运行中的 rootfs 必须是保留的首个分区。"
+
+msgid ""
+"The running rootfs needs adjacent unallocated space or an adjacent partition "
+"to merge."
+msgstr "运行中的 rootfs 需要紧邻的未分配空间，或可并入的后续分区。"
+
+msgid "The selected partitions overlap."
+msgstr "所选分区的范围有重叠。"
+
+msgid "Thermal Throttle Status"
+msgstr "温控降速状态"
+
+msgid "This partition has no mountable filesystem."
+msgstr "此分区没有可挂载的文件系统。"
+
+msgid "This partition is not mounted."
+msgstr "此分区尚未挂载。"
+
+msgid "This session has read-only access."
+msgstr "当前会话只有只读权限。"
+
+msgid "Thresh"
+msgstr "阈值"
+
+msgid "Throughput Performance"
+msgstr "吞吐量性能"
+
+msgid "Timed Workload Media Wear"
+msgstr "介质磨损(定时工作负载)"
+
+msgid "Torque Amplification Count"
+msgstr "扭矩放大次数"
+
+msgid "Total LBAs Read"
+msgstr "读取LBA总数"
+
+msgid "Total LBAs Written"
+msgstr "写入LBA总数"
+
+msgid "Transfer Error Rate"
+msgstr "传输错误率"
+
+msgid "UDMA CRC Error Count"
+msgstr "UDMA CRC错误计数"
+
+msgid "USB Drivers"
+msgstr "USB 驱动"
+
+msgid ""
+"Unable to check disk operation %s. Check the operation log before retrying."
+msgstr "暂时无法确认操作 %s 的结果。请先检查操作日志，再决定是否重试。"
+
+msgid "Unable to read the partition table."
+msgstr "无法读取分区表。"
+
+msgid "Unallocated"
+msgstr "未分配"
+
+msgid "Unallocated space"
+msgstr "未分配空间"
+
+msgid "Unallocated space selected."
+msgstr "已勾选未分配空间。"
+
+msgid "Uncorrectable Error Count"
+msgstr "不可纠正错误计数"
+
+msgid "Unexpected Power Loss Count"
+msgstr "意外断电次数"
+
+msgid "Unformatted"
+msgstr "未格式化"
+
+msgid "Unit"
+msgstr "单位"
+
+msgid "Unlock"
+msgstr "解锁"
+
+msgid "Unlock Partition"
+msgstr "解锁分区"
+
+msgid "Unlock Selected Partitions"
+msgstr "解锁所选分区"
+
+msgid "Unlock the selected protected partitions first."
+msgstr "请先解锁选中的保护分区。"
+
+msgid ""
+"Unlock these partitions for this page. Editing firmware partitions can "
+"prevent the device from booting."
+msgstr "在当前页面解锁以下分区。编辑固件分区可能导致设备无法启动。"
+
+msgid "Unlocked"
+msgstr "已解锁"
+
+msgid "Unmount"
+msgstr "卸载"
+
+msgid "Unmount all partitions before editing an MBR disk."
+msgstr "编辑 MBR 磁盘前请卸载盘上的所有分区。"
+
+msgid "Unmounted %s"
+msgstr "已卸载 %s"
+
+msgid "Unmounting..."
+msgstr "正在卸载…"
+
+msgid "Unsafe Shutdowns"
+msgstr "非安全关机"
+
+msgid "Unused Reserve NAND Blocks"
+msgstr "未用NAND保留块"
+
+msgid "Unused Reserved Block Count Total"
+msgstr "未用保留块"
+
+msgid "Use a reserved percentage from 0 to 50."
+msgstr "请输入 0 到 50 之间的预留百分比。"
+
+msgid "Use maximum"
+msgstr "使用最大空间"
+
+msgctxt "Disk Manager partition table"
+msgid "Used"
+msgstr "已用"
+
+msgid "Used Reserved Block Count Chip"
+msgstr "已用保留块计数(芯片)"
+
+msgid "Used Reserved Block Count Total"
+msgstr "已用保留块计数(总计)"
+
+msgid "Value"
+msgstr "当前值"
+
+msgid "Vendor"
+msgstr "厂商"
+
+msgid "Vibration During Write"
+msgstr "写入时振动"
+
+msgid "Volume label"
+msgstr "卷标"
+
+msgid "Wear Leveling Count"
+msgstr "磨损平衡计数"
+
+msgid "Windows file systems"
+msgstr "Windows 文件系统"
+
+msgid "Wipe"
+msgstr "擦除"
+
+msgid "Wipe Disk"
+msgstr "擦除磁盘"
+
+msgid "Wiping disk..."
+msgstr "正在清理磁盘…"
+
+msgid "Workload Host Reads Percentage"
+msgstr "主机读取百分比"
+
+msgid "Workload Media Wear Indicator"
+msgstr "介质磨损指示器(工作负载)"
+
+msgid "Workload Timer"
+msgstr "工作负载计时器"
+
+msgid "Worst"
+msgstr "最差值"
+
+msgid "Write Error Rate"
+msgstr "写入错误率"

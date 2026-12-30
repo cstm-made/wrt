@@ -1,0 +1,868 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+msgid "%s · Current %s · Maximum %s"
+msgstr ""
+
+msgid ""
+"%s: A protected partition was formatted on this disk. Formatting takes "
+"effect immediately. Verify the changes before rebooting."
+msgstr ""
+
+msgid ""
+"%s: Partition changes will take effect after reboot. Verify the new "
+"partition table before rebooting. An incorrect layout can brick the device."
+msgstr ""
+
+msgid "A selected partition is mounted or in use."
+msgstr ""
+
+msgid "A selected partition is used by the system or is read-only."
+msgstr ""
+
+msgid "ATA/SATA Drivers"
+msgstr ""
+
+msgid "Actions on partitions"
+msgstr ""
+
+msgid "Airflow Temperature"
+msgstr ""
+
+msgid "All four MBR primary partition slots are in use."
+msgstr ""
+
+msgid "An extended partition cannot hold a filesystem."
+msgstr ""
+
+msgid "An unselected partition is between the selected partitions."
+msgstr ""
+
+msgid "Attribute"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Available Reserved Space"
+msgstr ""
+
+msgid "Available Spare"
+msgstr ""
+
+msgid "Available Spare Threshold"
+msgstr ""
+
+msgid "Average W/E Cycle"
+msgstr ""
+
+msgid "Calibration Retry Count"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Capacity"
+msgstr ""
+
+msgid "Clear"
+msgstr ""
+
+msgid "Clear selection"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Configuration"
+msgstr ""
+
+msgid "Controller Busy Time"
+msgstr ""
+
+msgid "Could not start the disk operation."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Create Partition"
+msgstr ""
+
+msgid "Creating partition..."
+msgstr ""
+
+msgid "Critical Warning"
+msgstr ""
+
+msgid "Current Pending Sector"
+msgstr ""
+
+msgid "Data Address Mark Errors"
+msgstr ""
+
+msgid "Data Units Read"
+msgstr ""
+
+msgid "Data Units Written"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete Partition"
+msgstr ""
+
+msgid "Deleting partition..."
+msgstr ""
+
+msgid "Device Model"
+msgstr ""
+
+msgid "Disk"
+msgstr ""
+
+msgid "Disk Manager"
+msgstr ""
+
+msgid "Disk Manager Log"
+msgstr ""
+
+msgid "Disk Manager Warning"
+msgstr ""
+
+msgid "Disk Shift"
+msgstr ""
+
+msgid "Disk operation failed."
+msgstr ""
+
+msgid "Disk wiped successfully"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Download Partition Table"
+msgstr ""
+
+msgid "Download Previous Table"
+msgstr ""
+
+msgid "Drive Temperature"
+msgstr ""
+
+msgid "End-to-End Error"
+msgstr ""
+
+msgid "Endurance Remaining"
+msgstr ""
+
+msgid "Enter a mount point."
+msgstr ""
+
+msgid "Erase Fail Count"
+msgstr ""
+
+msgid "Erase Fail Count Total"
+msgstr ""
+
+msgid "Error Log Entries"
+msgstr ""
+
+msgid "Ext volume labels are limited to 16 bytes."
+msgstr ""
+
+msgid "Extended"
+msgstr ""
+
+msgid "FAILED"
+msgstr ""
+
+msgid "FAT volume labels are limited to 11 bytes."
+msgstr ""
+
+msgid "File system"
+msgstr ""
+
+msgid "Firmware Version"
+msgstr ""
+
+msgid "Flying Height"
+msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Format Partition"
+msgstr ""
+
+msgid "Formatting erases all data on the following partitions."
+msgstr ""
+
+msgid "Formatting partition..."
+msgstr ""
+
+msgid "Free Fall Sensor"
+msgstr ""
+
+msgid "G-Sense Error Rate"
+msgstr ""
+
+msgid "GMR Head Amplitude"
+msgstr ""
+
+msgid "Grown Bad Block Count"
+msgstr ""
+
+msgid "Hardware ECC Recovered"
+msgstr ""
+
+msgid "Head Flying Hours"
+msgstr ""
+
+msgid "Head Health"
+msgstr ""
+
+msgid "High Fly Writes"
+msgstr ""
+
+msgid "Host Read Commands"
+msgstr ""
+
+msgid "Host Write Commands"
+msgstr ""
+
+msgid "Host Writes 32MiB"
+msgstr ""
+
+msgid "Id"
+msgstr ""
+
+msgid "Installed"
+msgstr ""
+
+msgid "Install…"
+msgstr ""
+
+msgid "Invalid partition size."
+msgstr ""
+
+msgid "Invalid reserved space."
+msgstr ""
+
+msgid "Keep %s and remove the following partitions and their data."
+msgstr ""
+
+msgctxt "Disk Manager partition table"
+msgid "Label"
+msgstr ""
+
+msgid "Lifetime Reads GiB"
+msgstr ""
+
+msgid "Lifetime Writes GiB"
+msgstr ""
+
+msgid "Linux file systems"
+msgstr ""
+
+msgid "Load Cycle Count"
+msgstr ""
+
+msgid "Load Friction"
+msgstr ""
+
+msgid "Load Retry Count"
+msgstr ""
+
+msgid "Load-in Time"
+msgstr ""
+
+msgid "Load/Unload Retry Count"
+msgstr ""
+
+msgid "Loaded Hours"
+msgstr ""
+
+msgid "Loading S.M.A.R.T. data..."
+msgstr ""
+
+msgid "Loading disk information..."
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Logical"
+msgstr ""
+
+msgid "Manage disks and partitions"
+msgstr ""
+
+msgid "Maximum W/E Cycle"
+msgstr ""
+
+msgid "Media Errors"
+msgstr ""
+
+msgid "Media Wearout Indicator"
+msgstr ""
+
+msgid "Merge"
+msgstr ""
+
+msgid "Merge Partitions"
+msgstr ""
+
+msgid "Merge unavailable. %s"
+msgstr ""
+
+msgid "Merging partitions..."
+msgstr ""
+
+msgid "Minimum W/E Cycle"
+msgstr ""
+
+msgid "Mount"
+msgstr ""
+
+msgid "Mount Point"
+msgstr ""
+
+msgid "Mount Status"
+msgstr ""
+
+msgid "Mount options"
+msgstr ""
+
+msgid "Mount point"
+msgstr ""
+
+msgid "Mounted"
+msgstr ""
+
+msgid "Mounted to %s"
+msgstr ""
+
+msgid "Mounting actions"
+msgstr ""
+
+msgid "Mounting..."
+msgstr ""
+
+msgid "Multi Zone Error Rate"
+msgstr ""
+
+msgid "NAND Writes 32MiB"
+msgstr ""
+
+msgid "NVMe Drivers"
+msgstr ""
+
+msgid "No disk selected."
+msgstr ""
+
+msgid "No filesystem formatting tools are installed."
+msgstr ""
+
+msgid "No partitions found."
+msgstr ""
+
+msgid "No supported disks found."
+msgstr ""
+
+msgid "Not mounted"
+msgstr ""
+
+msgid "Offline Seek Performance"
+msgstr ""
+
+msgid "Offline Uncorrectable"
+msgstr ""
+
+msgid ""
+"Only the end of the running rootfs will move. The new size takes effect "
+"after reboot. Check the layout and firmware before flashing."
+msgstr ""
+
+msgid ""
+"Only the partition table will change. The new size takes effect after reboot."
+msgstr ""
+
+msgid ""
+"Only the partition table will change. The new size takes effect after "
+"reboot. Shrinking the partition can truncate existing data."
+msgstr ""
+
+msgid "Optional"
+msgstr ""
+
+msgid "Other partitions"
+msgstr ""
+
+msgid "PASSED"
+msgstr ""
+
+msgid "POR Recovery Count"
+msgstr ""
+
+msgid "Packages & Drivers"
+msgstr ""
+
+msgid "Partition %d"
+msgstr ""
+
+msgid "Partition Layout"
+msgstr ""
+
+msgid "Partition created successfully"
+msgstr ""
+
+msgid "Partition deleted successfully"
+msgstr ""
+
+msgid "Partition formatted successfully"
+msgstr ""
+
+msgid "Partition resized successfully"
+msgstr ""
+
+msgid "Partition table"
+msgstr ""
+
+msgid "Partition type"
+msgstr ""
+
+msgid "Partitions"
+msgstr ""
+
+msgid "Partitions merged successfully"
+msgstr ""
+
+msgid "Path"
+msgstr ""
+
+msgid "Percentage Lifetime Remaining"
+msgstr ""
+
+msgid "Percentage Rated Life Used"
+msgstr ""
+
+msgid "Percentage Used"
+msgstr ""
+
+msgid "Power Cycle Count"
+msgstr ""
+
+msgid "Power Cycles"
+msgstr ""
+
+msgid "Power On Hours"
+msgstr ""
+
+msgid "Power On Hours and Milliseconds"
+msgstr ""
+
+msgid "Power-Off Retract Count"
+msgstr ""
+
+msgid "Primary"
+msgstr ""
+
+msgid "Program Fail Count"
+msgstr ""
+
+msgid "Program Fail Count Total"
+msgstr ""
+
+msgid "Protected"
+msgstr ""
+
+msgid "Raw"
+msgstr ""
+
+msgid "Raw Read Error Rate"
+msgstr ""
+
+msgid "Read Channel Margin"
+msgstr ""
+
+msgid "Read Error Retry Rate"
+msgstr ""
+
+msgid "Read Soft Error Rate"
+msgstr ""
+
+msgid "Reallocated Event Count"
+msgstr ""
+
+msgid "Reallocated Sector Count"
+msgstr ""
+
+msgid "Reboot to activate the new partition table before accessing this disk."
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Refresh the disk to verify the selected partitions."
+msgstr ""
+
+msgid "Remaining Life"
+msgstr ""
+
+msgid "Remaining Life Left"
+msgstr ""
+
+msgid "Remaining Lifetime Percentage"
+msgstr ""
+
+msgid "Remove the following partition entries?"
+msgstr ""
+
+msgid "Remove the partition table and filesystem signatures from %s?"
+msgstr ""
+
+msgid "Reported Uncorrectable Errors"
+msgstr ""
+
+msgid "Reserved space"
+msgstr ""
+
+msgid "Resize"
+msgstr ""
+
+msgctxt "Disk Manager partition action"
+msgid "Resize"
+msgstr ""
+
+msgid "Resize Partition"
+msgstr ""
+
+msgid "Resizing partition..."
+msgstr ""
+
+msgid "Rotation Rate"
+msgstr ""
+
+msgid "Run Out Cancel"
+msgstr ""
+
+msgid "Runtime Bad Block"
+msgstr ""
+
+msgid "S.M.A.R.T. Status"
+msgstr ""
+
+msgid "S.M.A.R.T. Tools"
+msgstr ""
+
+msgid "S.M.A.R.T. data is unavailable for this device."
+msgstr ""
+
+msgid "SSD Life Left"
+msgstr ""
+
+msgid "SSD Protect Mode"
+msgstr ""
+
+msgid "Seek Error Rate"
+msgstr ""
+
+msgid "Seek Time Performance"
+msgstr ""
+
+msgid "Select a disk to view its partitions"
+msgstr ""
+
+msgid "Select a protected partition to unlock or lock."
+msgstr ""
+
+msgid ""
+"Select all logical partitions inside the extended partition to delete it."
+msgstr ""
+
+msgid "Select at least two partitions to merge."
+msgstr ""
+
+msgid "Select one or more partitions."
+msgstr ""
+
+msgid "Select one partition."
+msgstr ""
+
+msgid "Select one unallocated region."
+msgstr ""
+
+msgid ""
+"Select primary partitions or logical partitions from the same extended "
+"partition."
+msgstr ""
+
+msgid "Selected partitions: %d"
+msgstr ""
+
+msgid "Serial Number"
+msgstr ""
+
+msgid "Shock Count Write Operation"
+msgstr ""
+
+msgid "Shock During Write"
+msgstr ""
+
+msgid "Shock Rate Write Operation"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Soft ECC Correction"
+msgstr ""
+
+msgid "Soft Read Error Rate"
+msgstr ""
+
+msgid "Solid State Device"
+msgstr ""
+
+msgid "Spin Buzz"
+msgstr ""
+
+msgid "Spin High Current"
+msgstr ""
+
+msgid "Spin Retry Count"
+msgstr ""
+
+msgid "Spin Up Time"
+msgstr ""
+
+msgid "Start Stop Count"
+msgstr ""
+
+msgid "Swap"
+msgstr ""
+
+msgid "System or read-only"
+msgstr ""
+
+msgid "TA Increase Count"
+msgstr ""
+
+msgid "Temperature"
+msgstr ""
+
+msgid "Temperature Case"
+msgstr ""
+
+msgid "Temperature Celsius"
+msgstr ""
+
+msgid "Temperature Exceed Count"
+msgstr ""
+
+msgid "The aligned free region is too small."
+msgstr ""
+
+msgid "The disk is blank, protected or in use."
+msgstr ""
+
+msgid "The disk is read-only or in use as a whole device."
+msgstr ""
+
+msgid "The new partition table takes effect after reboot."
+msgstr ""
+
+msgid "The partition table could not be verified."
+msgstr ""
+
+msgid "The partition table does not allow creating a partition here."
+msgstr ""
+
+msgid "The partition table is not editable."
+msgstr ""
+
+msgid "The running rootfs can only be expanded."
+msgstr ""
+
+msgid "The running rootfs must be the first partition in a merge."
+msgstr ""
+
+msgid ""
+"The running rootfs needs adjacent unallocated space or an adjacent partition "
+"to merge."
+msgstr ""
+
+msgid "The selected partitions overlap."
+msgstr ""
+
+msgid "Thermal Throttle Status"
+msgstr ""
+
+msgid "This partition has no mountable filesystem."
+msgstr ""
+
+msgid "This partition is not mounted."
+msgstr ""
+
+msgid "This session has read-only access."
+msgstr ""
+
+msgid "Thresh"
+msgstr ""
+
+msgid "Throughput Performance"
+msgstr ""
+
+msgid "Timed Workload Media Wear"
+msgstr ""
+
+msgid "Torque Amplification Count"
+msgstr ""
+
+msgid "Total LBAs Read"
+msgstr ""
+
+msgid "Total LBAs Written"
+msgstr ""
+
+msgid "Transfer Error Rate"
+msgstr ""
+
+msgid "UDMA CRC Error Count"
+msgstr ""
+
+msgid "USB Drivers"
+msgstr ""
+
+msgid ""
+"Unable to check disk operation %s. Check the operation log before retrying."
+msgstr ""
+
+msgid "Unable to read the partition table."
+msgstr ""
+
+msgid "Unallocated"
+msgstr ""
+
+msgid "Unallocated space"
+msgstr ""
+
+msgid "Unallocated space selected."
+msgstr ""
+
+msgid "Uncorrectable Error Count"
+msgstr ""
+
+msgid "Unexpected Power Loss Count"
+msgstr ""
+
+msgid "Unformatted"
+msgstr ""
+
+msgid "Unit"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Unlock Partition"
+msgstr ""
+
+msgid "Unlock Selected Partitions"
+msgstr ""
+
+msgid "Unlock the selected protected partitions first."
+msgstr ""
+
+msgid ""
+"Unlock these partitions for this page. Editing firmware partitions can "
+"prevent the device from booting."
+msgstr ""
+
+msgid "Unlocked"
+msgstr ""
+
+msgid "Unmount"
+msgstr ""
+
+msgid "Unmount all partitions before editing an MBR disk."
+msgstr ""
+
+msgid "Unmounted %s"
+msgstr ""
+
+msgid "Unmounting..."
+msgstr ""
+
+msgid "Unsafe Shutdowns"
+msgstr ""
+
+msgid "Unused Reserve NAND Blocks"
+msgstr ""
+
+msgid "Unused Reserved Block Count Total"
+msgstr ""
+
+msgid "Use a reserved percentage from 0 to 50."
+msgstr ""
+
+msgid "Use maximum"
+msgstr ""
+
+msgctxt "Disk Manager partition table"
+msgid "Used"
+msgstr ""
+
+msgid "Used Reserved Block Count Chip"
+msgstr ""
+
+msgid "Used Reserved Block Count Total"
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Vendor"
+msgstr ""
+
+msgid "Vibration During Write"
+msgstr ""
+
+msgid "Volume label"
+msgstr ""
+
+msgid "Wear Leveling Count"
+msgstr ""
+
+msgid "Windows file systems"
+msgstr ""
+
+msgid "Wipe"
+msgstr ""
+
+msgid "Wipe Disk"
+msgstr ""
+
+msgid "Wiping disk..."
+msgstr ""
+
+msgid "Workload Host Reads Percentage"
+msgstr ""
+
+msgid "Workload Media Wear Indicator"
+msgstr ""
+
+msgid "Workload Timer"
+msgstr ""
+
+msgid "Worst"
+msgstr ""
+
+msgid "Write Error Rate"
+msgstr ""
